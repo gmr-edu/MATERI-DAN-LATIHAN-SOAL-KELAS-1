@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS ASAS Ganjil Kelas 1 - SD Islam Hidayatullah Taman Hudaya Martapura</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito (ceria & empuk untuk anak kelas 1) + Noto Naskh Arabic / Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fffbeb;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(253, 224, 71, 0.35) 0%, transparent 25%),
+        radial-gradient(circle at 88% 14%, rgba(125, 211, 252, 0.38) 0%, transparent 28%),
+        radial-gradient(circle at 82% 86%, rgba(134, 239, 172, 0.32) 0%, transparent 26%),
+        radial-gradient(#fde68a 1.6px, transparent 1.6px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    }
+    h1, h2, h3, h4, .font-playful {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+    .font-arab {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      line-height: 2.25;
+      direction: rtl;
+    }
+    .font-arab-inline {
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      font-size: 1.55em;
+      line-height: 1.9;
+      display: inline-block;
+      padding: 0 4px;
+    }
+    /* Tombol 3D Empuk Khas Taman Bermain Anak Kelas 1 */
+    .btn-3d {
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.19);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+    }
+    .btn-3d-amber {
+      box-shadow: 0 6px 0 #d97706;
+    }
+    .btn-3d-amber:hover:not(:disabled) {
+      box-shadow: 0 8px 0 #d97706;
+    }
+    .btn-3d-amber:active:not(:disabled) {
+      box-shadow: 0 2px 0 #d97706;
+    }
+    .btn-3d-emerald {
+      box-shadow: 0 6px 0 #059669;
+    }
+    .btn-3d-emerald:hover:not(:disabled) {
+      box-shadow: 0 8px 0 #059669;
+    }
+    .btn-3d-emerald:active:not(:disabled) {
+      box-shadow: 0 2px 0 #059669;
+    }
+    .btn-3d-sky {
+      box-shadow: 0 6px 0 #0284c7;
+    }
+    .btn-3d-sky:hover:not(:disabled) {
+      box-shadow: 0 8px 0 #0284c7;
+    }
+    .btn-3d-sky:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0284c7;
+    }
+
+    @keyframes floatPlay {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2.5deg); }
+    }
+    .animate-play {
+      animation: floatPlay 3.2s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fef3c7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fbbf24;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: white !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col selection:bg-amber-300 selection:text-slate-900">
+
+  <!-- ==================== KONFETI CONTAINER ==================== -->
+  <div id="confettiContainer" class="no-print"></div>
+
+  <!-- ==================== GLOBAL MODAL / DIALOG (PENGGANTI ALERT & CONFIRM) ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-300 animate-pop text-center relative overflow-hidden">
+      <div class="absolute -top-6 -right-6 w-24 h-24 bg-amber-100 rounded-full opacity-75"></div>
+      <div id="modalIcon" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-4xl shadow-inner relative z-10">
+        🐝
+      </div>
+      <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-800 mb-2 relative z-10">Pesan</h3>
+      <p id="modalMessage" class="text-slate-600 text-base sm:text-lg mb-6 leading-relaxed relative z-10"></p>
+      <div id="modalButtons" class="flex flex-col sm:flex-row gap-3 justify-center relative z-10"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 1: HALAMAN MASUK TAMAN BERMAIN KELAS 1 ==================== -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <!-- Dekorasi Awan, Pelangi & Bintang Taman Bermain -->
+    <div class="hidden sm:block absolute top-8 left-10 text-5xl animate-play pointer-events-none">☁️</div>
+    <div class="hidden sm:block absolute top-16 right-12 text-5xl animate-play pointer-events-none" style="animation-delay: 0.9s;">🌈</div>
+    <div class="hidden sm:block absolute bottom-12 left-16 text-4xl animate-play pointer-events-none" style="animation-delay: 0.4s;">🌼</div>
+    <div class="hidden sm:block absolute bottom-16 right-14 text-4xl animate-play pointer-events-none" style="animation-delay: 1.3s;">🎈</div>
+
+    <div class="w-full max-w-xl bg-white rounded-[2.25rem] shadow-2xl border-4 border-amber-300 overflow-hidden animate-pop relative z-10">
+      <!-- Header Ceria Taman Bermain -->
+      <div class="bg-gradient-to-br from-amber-400 via-orange-400 to-sky-400 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+        <div class="flex justify-end mb-1">
+          <button
+            type="button"
+            onclick="toggleSoundEffects()"
+            class="sound-toggle-btn px-3 py-1 rounded-full bg-white/90 hover:bg-white text-amber-900 font-extrabold text-xs shadow-sm flex items-center gap-1.5 cursor-pointer transition"
+            title="Aktifkan atau matikan efek suara ramah anak"
+          >
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label">Suara: ON</span>
+          </button>
+        </div>
+
+        <!-- Maskot Anak Kucing & Lebah Ceria SVG Interaktif -->
+        <button
+          type="button"
+          onclick="playMascotCheer()"
+          title="Klik maskot Kucing & Lebah Ceria!"
+          class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-white/95 shadow-xl mb-3 animate-play border-4 border-sky-200 cursor-pointer"
+        >
+          <svg class="w-16 h-16" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Telinga Kucing -->
+            <path d="M18 32L14 12L32 22" fill="#FDBA74" stroke="#7C2D12" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M56 22L74 12L70 32" fill="#FDBA74" stroke="#7C2D12" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Wajah Anak Kucing -->
+            <ellipse cx="44" cy="46" rx="28" ry="24" fill="#FFEDD5" stroke="#7C2D12" stroke-width="3"/>
+            <!-- Pipi Merah Ceria -->
+            <circle cx="27" cy="51" r="4.5" fill="#FDA4AF" opacity="0.8"/>
+            <circle cx="61" cy="51" r="4.5" fill="#FDA4AF" opacity="0.8"/>
+            <!-- Mata -->
+            <circle cx="34" cy="43" r="4" fill="#1E293B"/>
+            <circle cx="35.3" cy="41.7" r="1.4" fill="#FFFFFF"/>
+            <circle cx="54" cy="43" r="4" fill="#1E293B"/>
+            <circle cx="55.3" cy="41.7" r="1.4" fill="#FFFFFF"/>
+            <!-- Hidung & Senyum -->
+            <polygon points="44,47 41,50 47,50" fill="#FB7185"/>
+            <path d="M38 53Q41 57 44 53Q47 57 50 53" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Anak Lebah Kecil di Pojok -->
+            <ellipse cx="68" cy="24" rx="9" ry="7" fill="#FACC15" stroke="#422006" stroke-width="2.2"/>
+            <path d="M66 18V30M71 18V30" stroke="#422006" stroke-width="2.2"/>
+            <ellipse cx="66" cy="15" rx="4" ry="2.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+          </svg>
+        </button>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-2">
+          <span class="px-3.5 py-1 rounded-full bg-white text-amber-900 font-extrabold text-xs sm:text-sm shadow-sm">
+            🎈 Kelas I (Satu) • Usia 7 Tahun
+          </span>
+          <span class="px-3 py-1 rounded-full bg-amber-950/20 text-white font-bold text-xs sm:text-sm">
+            NPSN 69991028
+          </span>
+        </div>
+
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight leading-snug drop-shadow-sm">
+          SD ISLAM HIDAYATULLAH<br/>TAMAN HUDAYA MARTAPURA
+        </h1>
+        <p class="mt-1.5 text-white font-extrabold text-sm sm:text-base">
+          Asesmen Sumatif Akhir Semester (ASAS) Ganjil • TP 2026/2027
+        </p>
+      </div>
+
+      <!-- Form Masuk Siswa Kelas 1 -->
+      <form id="loginForm" class="p-6 sm:p-8 space-y-5" novalidate>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 flex items-center gap-3.5">
+          <span class="text-3xl shrink-0">🧸</span>
+          <div class="text-sm sm:text-base text-slate-700">
+            <p class="font-extrabold text-amber-900">Halo Adik-Adik Kelas 1 yang Hebat!</p>
+            <p class="text-slate-600 text-xs sm:text-sm">Pilih <strong>Avatar Lucu</strong>, tulis <strong>Nama Lengkap</strong>, lalu ketik <strong>Password</strong> dari Bapak/Ibu Guru ya!</p>
+          </div>
+        </div>
+
+        <!-- Pilihan Avatar Lucu: Anak Kucing, Anak Lebah, Kelinci Ceria, Beruang Pintar -->
+        <div>
+          <label class="block text-sm sm:text-base font-extrabold text-slate-700 mb-2">
+            ✨ Pilih Avatar Lucumu:
+          </label>
+          <div id="avatarSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- Input Nama Lengkap -->
+        <div>
+          <label for="studentName" class="block text-sm sm:text-base font-extrabold text-slate-700 mb-1.5">
+            1. Nama Lengkap Siswa <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-xl">✏️</span>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Ketik nama lengkapmu di sini..."
+              autocomplete="off"
+              class="w-full pl-12 pr-4 py-3.5 text-base sm:text-lg font-extrabold rounded-2xl border-2 border-amber-200 bg-amber-50/40 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-100 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Input Password Tersembunyi Tanpa Bocoran -->
+        <div>
+          <label for="examPassword" class="block text-sm sm:text-base font-extrabold text-slate-700 mb-1.5">
+            2. Password Ujian <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-xl">🔑</span>
+            <input
+              type="password"
+              id="examPassword"
+              placeholder="Masukkan password dari Bapak/Ibu Guru"
+              autocomplete="off"
+              class="w-full pl-12 pr-4 py-3.5 text-base sm:text-lg font-extrabold tracking-widest rounded-2xl border-2 border-amber-200 bg-amber-50/40 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-100 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Pesan Error Ramah Anak -->
+        <div id="loginError" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-300 p-3.5 text-rose-700 font-extrabold text-sm sm:text-base flex items-center gap-3 animate-pop">
+          <span class="text-2xl">🐝</span>
+          <span id="loginErrorText"></span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-sky-500 hover:from-amber-600 hover:to-sky-600 text-white font-bold text-lg sm:text-xl btn-3d btn-3d-amber flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span>MASUK RUANG BELAJAR</span>
+          <span class="text-2xl">🌟</span>
+        </button>
+
+        <p class="text-center text-xs text-slate-400 font-bold pt-1">
+          Komplek Ponpes Hidayatullah Taman Hudaya Jl. Irigasi Teluk Sanggar Bincau Martapura Kab. Banjar 70651
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: DASHBOARD 7 MATA PELAJARAN KELAS 1 ==================== -->
+  <section id="dashboardView" class="hidden flex-1 flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 sticky top-0 z-30 shadow-sm no-print">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-md">
+            🏫
+          </div>
+          <div>
+            <h1 class="font-bold text-slate-800 text-sm sm:text-lg leading-tight">
+              SD Islam Hidayatullah Taman Hudaya Martapura
+            </h1>
+            <p class="text-xs sm:text-sm font-extrabold text-amber-700">
+              ASAS Ganjil Kelas I (Satu) • TP 2026/2027 • NPSN 69991028
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="toggleSoundEffects()"
+            class="sound-toggle-btn px-3 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1"
+            title="Efek suara ramah anak"
+          >
+            <span class="sound-icon">🔊</span>
+            <span class="sound-label hidden sm:inline">Suara: ON</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="cycleAvatar()"
+            title="Klik untuk ganti avatar lucu"
+            class="bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 px-3 sm:px-4 py-1.5 rounded-2xl flex items-center gap-2.5 transition cursor-pointer"
+          >
+            <span id="dashAvatarIcon" class="text-2xl">🐱</span>
+            <div class="text-left">
+              <p class="text-[10px] uppercase font-extrabold text-amber-800 leading-none">Siswa Kelas I</p>
+              <p id="dashStudentName" class="font-black text-slate-800 text-sm sm:text-base leading-tight">Siswa</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onclick="confirmLogout()"
+            class="px-3.5 py-2.5 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            title="Keluar"
+          >
+            Keluar 🚪
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 sm:py-8 flex-1 space-y-6">
+      <!-- Banner Ceria & Rekap -->
+      <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-sky-400 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-2 text-center lg:text-left relative z-10">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-amber-900 text-xs sm:text-sm font-black shadow-sm">
+            <span>🌈</span> <span>7 Mata Pelajaran ASAS Ganjil Kelas I</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold drop-shadow-sm">
+            Assalamu'alaikum, <span id="welcomeName" class="text-amber-950 bg-amber-200/90 px-2.5 py-0.5 rounded-xl">Teman</span>!
+          </h2>
+          <p class="text-white/95 text-sm sm:text-base max-w-xl font-bold">
+            Ayo pilih mata pelajaran Kelas I yang ingin kamu kerjakan. Baca soal pelan-pelan dengan hati senang ya!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 bg-white/20 backdrop-blur-md p-4 sm:p-5 rounded-3xl border-2 border-white/35 w-full lg:w-auto relative z-10">
+          <div class="text-center px-3">
+            <p class="text-xs uppercase font-extrabold text-white/90">Mapel Selesai</p>
+            <p id="completedCount" class="text-2xl sm:text-3xl font-black text-amber-950">0 / 7</p>
+          </div>
+          <div class="h-10 w-px bg-white/35 hidden sm:block"></div>
+          <div class="text-center px-3">
+            <p class="text-xs uppercase font-extrabold text-white/90">Rata-rata Nilai</p>
+            <p id="averageScore" class="text-2xl sm:text-3xl font-black text-emerald-950">-</p>
+          </div>
+          <button
+            type="button"
+            onclick="openRecapModal()"
+            class="px-5 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-amber-950 font-black text-sm btn-3d cursor-pointer flex items-center gap-2"
+          >
+            <span>🏅 Rapor & Sertifikat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 7 Mata Pelajaran Kelas 1 -->
+      <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Kartu 7 Mapel Kelas I dirender via JS -->
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 3: HALAMAN UJIAN / PENGERJAAN SOAL ==================== -->
+  <section id="examView" class="hidden flex-1 flex flex-col">
+    <!-- Header Ujian -->
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="confirmBackToDashboard()"
+            class="px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-sm flex items-center gap-1.5 cursor-pointer transition"
+          >
+            <span>⬅️</span>
+            <span>Ganti Mapel</span>
+          </button>
+          <div>
+            <h2 id="examSubjectTitle" class="font-bold text-slate-800 text-base sm:text-xl leading-tight">
+              Mata Pelajaran
+            </h2>
+            <p class="text-xs sm:text-sm font-extrabold text-amber-700 flex items-center gap-1.5">
+              <span id="examAvatarIcon">🐱</span>
+              <span id="examStudentLabel">Siswa</span>
+              <span>• SD Islam Hidayatullah Taman Hudaya Martapura</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="toggleSoundEffects()"
+            class="sound-toggle-btn p-2.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-sm transition cursor-pointer"
+            title="Aktifkan/matikan suara"
+          >
+            <span class="sound-icon">🔊</span>
+          </button>
+
+          <!-- Timer Hitung Mundur 90 Menit -->
+          <div id="timerBox" class="bg-amber-100 border-2 border-amber-300 px-4 py-1.5 rounded-full flex items-center gap-2 shadow-inner">
+            <span class="text-xl">⏰</span>
+            <div>
+              <p class="text-[10px] uppercase font-extrabold text-amber-800 leading-none">Sisa Waktu</p>
+              <p id="examTimer" class="font-black text-slate-900 text-sm sm:text-base leading-tight font-mono">90:00</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="confirmFinishExam()"
+            class="px-4 sm:px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm sm:text-base btn-3d btn-3d-emerald cursor-pointer"
+          >
+            Selesai ✅
+          </button>
+        </div>
+      </div>
+
+      <!-- Progres Bar Ramah Anak Kelas 1 -->
+      <div class="bg-amber-50/90 border-t border-amber-200 px-4 py-2">
+        <div class="max-w-6xl mx-auto flex items-center gap-3">
+          <span class="text-xs sm:text-sm font-extrabold text-amber-900 whitespace-nowrap">🐝 Progres Soal:</span>
+          <div class="flex-1 h-3.5 bg-amber-200/80 rounded-full overflow-hidden">
+            <div id="examProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="examProgressLabel" class="text-xs sm:text-sm font-black text-amber-950 whitespace-nowrap">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Ujian -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Kartu Soal Besar & Nyaman untuk Kelas 1 -->
+      <div class="lg:col-span-8 bg-white rounded-[2rem] shadow-xl border-4 border-amber-200 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b-2 border-amber-100">
+          <span id="questionBadge" class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-base sm:text-lg shadow-sm">
+            Soal No. 1 dari 30
+          </span>
+          <span id="answeredStatusBadge" class="px-3.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm">
+            ⏳ Belum dijawab
+          </span>
+        </div>
+
+        <!-- Teks & Ilustrasi SVG/Emoji Soal -->
+        <div id="questionContentArea" class="space-y-4">
+          <!-- Diisi dinamis oleh renderQuestion() -->
+        </div>
+
+        <!-- Pilihan Jawaban Besar -->
+        <div id="optionsContainer" class="space-y-3.5 pt-2">
+          <!-- Diisi dinamis oleh renderQuestion() -->
+        </div>
+
+        <!-- Tombol Navigasi Bawah -->
+        <div class="pt-6 border-t-2 border-amber-100 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prevBtn"
+            onclick="prevQuestion()"
+            class="px-5 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 disabled:opacity-40 disabled:cursor-not-allowed text-amber-950 font-extrabold text-base sm:text-lg btn-3d flex items-center gap-2 cursor-pointer"
+          >
+            <span>⬅️</span>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button
+            type="button"
+            id="nextBtn"
+            onclick="nextQuestion()"
+            class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-base sm:text-lg btn-3d btn-3d-sky flex items-center gap-2 cursor-pointer"
+          >
+            <span>Selanjutnya</span>
+            <span>➡️</span>
+          </button>
+
+          <button
+            type="button"
+            id="finishBottomBtn"
+            onclick="confirmFinishExam()"
+            class="hidden px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base sm:text-lg btn-3d btn-3d-emerald flex items-center gap-2 cursor-pointer"
+          >
+            <span>Kumpulkan Jawaban</span>
+            <span>🎉</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Peta Nomor Soal -->
+      <aside class="lg:col-span-4 bg-white rounded-[2rem] shadow-xl border-4 border-sky-200 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-800 text-base sm:text-lg flex items-center gap-1.5">
+            <span>🌟</span> <span>Peta Nomor Soal</span>
+          </h3>
+          <span id="navProgressText" class="text-xs font-black text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            0/30 Terjawab
+          </span>
+        </div>
+
+        <div id="questionNavGrid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto p-1">
+          <!-- Tombol nomor soal 1..N -->
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-extrabold text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-lg bg-sky-500 inline-block"></span> Aktif
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-lg bg-emerald-500 inline-block"></span> Terjawab
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-4 h-4 rounded-lg bg-amber-50 border-2 border-amber-300 inline-block"></span> Belum
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ==================== VIEW 4: HASIL, BINTANG APRESIASI & PEMBAHASAN ==================== -->
+  <section id="resultView" class="hidden flex-1 flex flex-col">
+    <header class="bg-white/95 backdrop-blur-md border-b-4 border-amber-300 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <h2 class="font-bold text-slate-800 text-lg sm:text-xl flex items-center gap-2">
+          <span>🌟</span> <span>Hasil Belajar Kelas I</span>
+        </h2>
+        <button
+          type="button"
+          onclick="showDashboard()"
+          class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-sm btn-3d btn-3d-amber cursor-pointer"
+        >
+          🏠 Pilih Mapel Lain
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto w-full px-4 py-6 sm:py-8 space-y-6">
+      <!-- Kartu Skor & Bintang Ramah Anak -->
+      <div class="bg-white rounded-[2.25rem] shadow-2xl border-4 border-amber-300 p-6 sm:p-10 text-center space-y-5 animate-pop relative overflow-hidden">
+        <div id="resultMedal" class="text-6xl sm:text-7xl animate-play inline-block">🏆</div>
+        <div>
+          <span id="resultSubjectBadge" class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-sm">
+            Mata Pelajaran
+          </span>
+          <h3 id="resultPredicate" class="text-2xl sm:text-3xl font-bold text-slate-800 mt-3">
+            Hebat Sekali, Bintang Kelas 1!
+          </h3>
+          <p class="text-slate-600 font-bold text-base sm:text-lg mt-1">
+            Alhamdulillah, <span id="resultStudentName" class="text-amber-700 font-black">Siswa</span> sudah menyelesaikan ujian ini dengan baik!
+          </p>
+        </div>
+
+        <div id="resultStars" class="flex justify-center gap-2 text-3xl sm:text-4xl">
+          ⭐⭐⭐⭐⭐
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto pt-2">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-4">
+            <p class="text-xs font-extrabold text-amber-800 uppercase">Nilai</p>
+            <p id="resultScoreValue" class="text-3xl sm:text-4xl font-black text-amber-600 mt-1">100</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-4">
+            <p class="text-xs font-extrabold text-emerald-700 uppercase">Benar</p>
+            <p id="resultCorrectCount" class="text-3xl sm:text-4xl font-black text-emerald-600 mt-1">30</p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-4">
+            <p class="text-xs font-extrabold text-rose-700 uppercase">Salah</p>
+            <p id="resultWrongCount" class="text-3xl sm:text-4xl font-black text-rose-600 mt-1">0</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <button
+            type="button"
+            onclick="toggleReviewSection()"
+            class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-black text-base btn-3d btn-3d-amber cursor-pointer flex items-center gap-2"
+          >
+            <span>📖 Lihat Pembahasan</span>
+          </button>
+          <button
+            type="button"
+            onclick="retryCurrentSubject()"
+            class="px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-base btn-3d cursor-pointer flex items-center gap-2"
+          >
+            <span>🔄 Ulangi Mapel</span>
+          </button>
+          <button
+            type="button"
+            onclick="showDashboard()"
+            class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base btn-3d btn-3d-emerald cursor-pointer flex items-center gap-2"
+          >
+            <span>🎈 Kembali ke Menu Mapel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Pembahasan Soal -->
+      <div id="reviewSection" class="hidden space-y-4">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-3xl p-5 flex items-center justify-between shadow-md">
+          <div>
+            <h4 class="font-bold text-lg sm:text-xl">📖 Pembahasan & Kunci Jawaban Kelas I</h4>
+            <p class="text-white/95 text-xs sm:text-sm font-semibold">Yuk baca pembahasan tiap soal bersama Bapak/Ibu Guru atau Ayah/Bunda!</p>
+          </div>
+          <span class="text-3xl">🐝</span>
+        </div>
+        <div id="reviewList" class="space-y-4">
+          <!-- Item pembahasan dirender di sini -->
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== MODAL RAPOR & SERTIFIKAT SEMENTARA KELAS 1 ==================== -->
+  <div id="recapModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-[2rem] max-w-3xl w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-300 my-auto animate-pop">
+      <div class="flex items-center justify-between pb-4 border-b-2 border-slate-100 no-print">
+        <h3 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <span>🏅</span> <span>Rapor & Sertifikat Sementara Kelas I</span>
+        </h3>
+        <button type="button" onclick="closeRecapModal()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-700 cursor-pointer">✕</button>
+      </div>
+
+      <div id="certificateContent" class="py-5 space-y-5">
+        <div class="text-center border-b-4 border-double border-amber-500 pb-4 bg-amber-50/60 rounded-2xl p-4">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Pemerintah Kabupaten Banjar • Dinas Pendidikan</p>
+          <h4 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">SD ISLAM HIDAYATULLAH TAMAN HUDAYA MARTAPURA</h4>
+          <p class="text-xs sm:text-sm font-bold text-slate-600">NPSN 69991028 • Komplek Ponpes Hidayatullah Taman Hudaya Jl. Irigasi Teluk Sanggar Bincau Martapura Kab. Banjar 70651</p>
+          <div class="mt-3 inline-block px-4 py-1.5 rounded-full bg-amber-300 text-amber-950 font-black text-xs sm:text-sm shadow-sm">
+            🌟 SERTIFIKAT BINTANG KELAS I • ASAS GANJIL TP 2026/2027
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base bg-amber-50/70 p-4 rounded-2xl border-2 border-amber-200">
+          <div><span class="font-bold text-slate-500">Nama Siswa:</span> <span id="certStudentName" class="font-black text-slate-900">-</span></div>
+          <div><span class="font-bold text-slate-500">Kelas:</span> <span class="font-black text-amber-800">I (Satu)</span></div>
+          <div><span class="font-bold text-slate-500">Tahun Pelajaran:</span> <span class="font-black text-slate-900">2026/2027</span></div>
+          <div><span class="font-bold text-slate-500">Rata-rata Nilai:</span> <span id="certAvgScore" class="font-black text-emerald-700">-</span></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse rounded-2xl overflow-hidden text-sm sm:text-base border border-slate-200">
+            <thead>
+              <tr class="bg-amber-500 text-white">
+                <th class="p-3 font-extrabold">No</th>
+                <th class="p-3 font-extrabold">Mata Pelajaran Kelas I</th>
+                <th class="p-3 font-extrabold text-center">Benar</th>
+                <th class="p-3 font-extrabold text-center">Nilai</th>
+                <th class="p-3 font-extrabold text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="recapTableBody" class="divide-y divide-slate-200">
+              <!-- Baris rekap 7 mapel kelas 1 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-3 pt-4 border-t-2 border-slate-100 no-print">
+        <button type="button" onclick="window.print()" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm btn-3d btn-3d-emerald cursor-pointer">
+          🖨️ Cetak Rapor / Sertifikat
+        </button>
+        <button type="button" onclick="closeRecapModal()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT UTAMA & 7 MATA PELAJARAN KELAS 1 ==================== -->
+  <script>
+    /* =========================================================================
+       1. AVATAR LUCU ANAK KELAS 1 & EFEK SUARA RAMAH ANAK (WEB AUDIO API)
+       ========================================================================= */
+    const AVATARS = [
+      { id: "kucing", icon: "🐱", label: "Anak Kucing" },
+      { id: "lebah", icon: "🐝", label: "Anak Lebah" },
+      { id: "kelinci", icon: "🐰", label: "Kelinci Ceria" },
+      { id: "beruang", icon: "🐻", label: "Beruang Pintar" }
+    ];
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq = 523.25, duration = 0.14, type = "sine", delay = 0) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function playPopSound() {
+      playTone(587.33, 0.11, "triangle", 0);
+      playTone(783.99, 0.12, "triangle", 0.06);
+    }
+
+    function playMascotCheer() {
+      playTone(523.25, 0.12, "sine", 0);
+      playTone(659.25, 0.12, "sine", 0.1);
+      playTone(783.99, 0.18, "sine", 0.2);
+    }
+
+    function playCelebrationFanfare() {
+      playTone(523.25, 0.14, "triangle", 0);
+      playTone(659.25, 0.14, "triangle", 0.13);
+      playTone(783.99, 0.14, "triangle", 0.26);
+      playTone(1046.5, 0.32, "triangle", 0.39);
+    }
+
+    function toggleSoundEffects() {
+      soundEnabled = !soundEnabled;
+      try {
+        localStorage.setItem("sdi1028_kelas1_sound", soundEnabled ? "1" : "0");
+      } catch (e) {}
+      updateSoundButtons();
+      if (soundEnabled) playMascotCheer();
+    }
+
+    function updateSoundButtons() {
+      document.querySelectorAll(".sound-toggle-btn").forEach((btn) => {
+        const icon = btn.querySelector(".sound-icon");
+        const label = btn.querySelector(".sound-label");
+        if (icon) icon.textContent = soundEnabled ? "🔊" : "🔇";
+        if (label) label.textContent = soundEnabled ? "Suara: ON" : "Suara: OFF";
+      });
+    }
+
+    /* =========================================================================
+       2. ILUSTRASI SVG & SIMBOL EDUKATIF KHUSUS KELAS 1
+       ========================================================================= */
+    const SVG_ASSETS = {
+      pensilBenar: `<svg viewBox="0 0 120 80" class="w-28 h-20 mx-auto"><rect x="15" y="55" width="90" height="8" rx="4" fill="#cbd5e1"/><path d="M40 55 L75 18 L83 26 L48 63 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><polygon points="40,55 48,63 35,66" fill="#fde68a"/><polygon points="35,66 39,65 37,62" fill="#1e293b"/><circle cx="62" cy="40" r="9" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="58" y="15" font-size="11" font-weight="bold" fill="#059669">✓ 3 Jari</text></svg>`,
+      pensilSalah1: `<svg viewBox="0 0 120 80" class="w-28 h-20 mx-auto"><rect x="55" y="12" width="10" height="55" rx="3" fill="#facc15" stroke="#ca8a04" stroke-width="2"/><ellipse cx="60" cy="40" rx="18" ry="12" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="26" y="76" font-size="10" font-weight="bold" fill="#e11d48">Digenggam Penuh</text></svg>`,
+      pensilSalah2: `<svg viewBox="0 0 120 80" class="w-28 h-20 mx-auto"><path d="M25 65 L90 25" stroke="#facc15" stroke-width="8" stroke-linecap="round"/><circle cx="85" cy="28" r="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/><text x="30" y="76" font-size="10" font-weight="bold" fill="#e11d48">Terlalu Ujung</text></svg>`,
+      garisGelombang: `<svg viewBox="0 0 140 50" class="w-32 h-12 mx-auto"><path d="M10 25 Q 25 5, 40 25 T 70 25 T 100 25 T 130 25" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/></svg>`,
+      garisLurus: `<svg viewBox="0 0 140 50" class="w-32 h-12 mx-auto"><line x1="10" y1="25" x2="130" y2="25" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/></svg>`,
+      garisZigzag: `<svg viewBox="0 0 140 50" class="w-32 h-12 mx-auto"><polyline points="10,38 35,12 60,38 85,12 110,38 130,15" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      garisLengkung: `<svg viewBox="0 0 140 55" class="w-32 h-14 mx-auto"><path d="M15 45 Q 70 2 125 45" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/></svg>`,
+      bentukSegitiga: `<svg viewBox="0 0 100 90" class="w-24 h-22 mx-auto"><polygon points="50,10 90,80 10,80" fill="#fde047" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round"/></svg>`,
+      bentukLingkaran: `<svg viewBox="0 0 100 90" class="w-24 h-22 mx-auto"><circle cx="50" cy="45" r="34" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/></svg>`,
+      rumahAtapSegitiga: `<svg viewBox="0 0 140 120" class="w-36 h-32 mx-auto"><polygon points="70,12 122,52 18,52" fill="#f97316" stroke="#c2410c" stroke-width="3"/><rect x="28" y="52" width="84" height="58" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><rect x="58" y="72" width="24" height="38" fill="#92400e"/><rect x="36" y="64" width="16" height="16" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/><rect x="88" y="64" width="16" height="16" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/></svg>`,
+      rumahLusi: `<svg viewBox="0 0 160 130" class="w-44 h-36 mx-auto"><rect x="102" y="18" width="14" height="28" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/><polygon points="75,18 130,58 20,58" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="30" y="58" width="90" height="62" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><rect x="63" y="76" width="24" height="44" fill="#78350f" stroke="#451a03" stroke-width="2"/><rect x="38" y="72" width="18" height="18" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><rect x="94" y="72" width="18" height="18" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><text x="38" y="128" font-size="9" font-weight="bold" fill="#334155">Pintu & Cerobong Persegi Panjang</text></svg>`,
+      gambarGunting: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><circle cx="35" cy="28" r="12" fill="none" stroke="#ef4444" stroke-width="4"/><circle cx="35" cy="62" r="12" fill="none" stroke="#ef4444" stroke-width="4"/><line x1="45" y1="33" x2="98" y2="58" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><line x1="45" y1="57" x2="98" y2="32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="45" r="3" fill="#1e293b"/></svg>`,
+      rambuSegitiga: `<svg viewBox="0 0 100 90" class="w-24 h-22 mx-auto"><polygon points="50,10 92,80 8,80" fill="#fef08a" stroke="#dc2626" stroke-width="6" stroke-linejoin="round"/><text x="46" y="66" font-size="34" font-weight="900" fill="#1e293b">!</text></svg>`,
+      rambuBulat: `<svg viewBox="0 0 100 90" class="w-24 h-22 mx-auto"><circle cx="50" cy="45" r="35" fill="#ef4444" stroke="#991b1b" stroke-width="4"/><rect x="26" y="40" width="48" height="10" fill="white"/></svg>`,
+      rambuSegiDelapan: `<svg viewBox="0 0 100 90" class="w-24 h-22 mx-auto"><polygon points="35,10 65,10 86,31 86,59 65,80 35,80 14,59 14,31" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><text x="27" y="51" font-size="16" font-weight="900" fill="white">STOP</text></svg>`,
+      pjokNonLokomotor: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><circle cx="60" cy="18" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><line x1="60" y1="27" x2="60" y2="55" stroke="#0284c7" stroke-width="4"/><path d="M30 22 Q45 35 60 32 Q75 35 90 22" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="55" x2="48" y2="80" stroke="#0284c7" stroke-width="4"/><line x1="60" y1="55" x2="72" y2="80" stroke="#0284c7" stroke-width="4"/><text x="26" y="88" font-size="9" font-weight="bold" fill="#0369a1">Mengayun di Tempat</text></svg>`,
+      pjokBerlari: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><circle cx="68" cy="18" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><line x1="65" y1="27" x2="55" y2="52" stroke="#e11d48" stroke-width="4"/><polyline points="42,35 62,33 78,42" fill="none" stroke="#e11d48" stroke-width="4"/><polyline points="35,72 55,52 78,65 88,78" fill="none" stroke="#e11d48" stroke-width="4"/><text x="42" y="88" font-size="9" font-weight="bold" fill="#be123c">Berlari</text></svg>`,
+      pjokMeliuk: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><circle cx="78" cy="22" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><path d="M60 55 Q62 38 74 29" fill="none" stroke="#16a34a" stroke-width="4"/><path d="M68 12 Q82 22 86 38" fill="none" stroke="#16a34a" stroke-width="3.5"/><line x1="60" y1="55" x2="48" y2="80" stroke="#16a34a" stroke-width="4"/><line x1="60" y1="55" x2="72" y2="80" stroke="#16a34a" stroke-width="4"/><text x="28" y="88" font-size="9" font-weight="bold" fill="#15803d">Meliukkan Badan</text></svg>`,
+      pjokMembungkuk: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><circle cx="84" cy="44" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><path d="M46 54 Q62 34 77 42" fill="none" stroke="#7c3aed" stroke-width="4"/><line x1="72" y1="42" x2="74" y2="72" stroke="#7c3aed" stroke-width="3.5"/><line x1="46" y1="54" x2="44" y2="80" stroke="#7c3aed" stroke-width="4"/><line x1="46" y1="54" x2="54" y2="80" stroke="#7c3aed" stroke-width="4"/><text x="32" y="88" font-size="9" font-weight="bold" fill="#6d28d9">Membungkuk</text></svg>`,
+      pjokDudukJangkau: `<svg viewBox="0 0 120 90" class="w-28 h-22 mx-auto"><line x1="15" y1="75" x2="105" y2="75" stroke="#94a3b8" stroke-width="3"/><circle cx="48" cy="36" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><line x1="36" y1="72" x2="46" y2="45" stroke="#0284c7" stroke-width="4"/><line x1="36" y1="72" x2="92" y2="72" stroke="#0284c7" stroke-width="4"/><line x1="45" y1="50" x2="88" y2="68" stroke="#0284c7" stroke-width="3.5"/></svg>`,
+      pjokEstafetBola: `<svg viewBox="0 0 150 90" class="w-36 h-22 mx-auto"><circle cx="45" cy="22" r="8" fill="#fbbf24"/><line x1="45" y1="30" x2="45" y2="58" stroke="#0284c7" stroke-width="4"/><line x1="45" y1="58" x2="38" y2="80" stroke="#0284c7" stroke-width="4"/><line x1="45" y1="58" x2="52" y2="80" stroke="#0284c7" stroke-width="4"/><circle cx="75" cy="14" r="9" fill="#f97316" stroke="#c2410c" stroke-width="2"/><circle cx="105" cy="22" r="8" fill="#fbbf24"/><line x1="105" y1="30" x2="105" y2="58" stroke="#16a34a" stroke-width="4"/><line x1="105" y1="58" x2="98" y2="80" stroke="#16a34a" stroke-width="4"/><line x1="105" y1="58" x2="112" y2="80" stroke="#16a34a" stroke-width="4"/></svg>`,
+      pjokLemparSatuTangan: `<svg viewBox="0 0 130 90" class="w-32 h-22 mx-auto"><circle cx="50" cy="22" r="8" fill="#fbbf24"/><line x1="50" y1="30" x2="50" y2="58" stroke="#0284c7" stroke-width="4"/><line x1="50" y1="36" x2="82" y2="24" stroke="#0284c7" stroke-width="4"/><circle cx="94" cy="20" r="8" fill="#ef4444"/><line x1="50" y1="58" x2="40" y2="80" stroke="#0284c7" stroke-width="4"/><line x1="50" y1="58" x2="62" y2="80" stroke="#0284c7" stroke-width="4"/></svg>`,
+      pjokTangkapBola: `<svg viewBox="0 0 130 90" class="w-32 h-22 mx-auto"><circle cx="45" cy="22" r="8" fill="#fbbf24"/><line x1="45" y1="30" x2="45" y2="58" stroke="#16a34a" stroke-width="4"/><line x1="45" y1="38" x2="72" y2="36" stroke="#16a34a" stroke-width="4"/><circle cx="80" cy="36" r="8" fill="#f59e0b"/><line x1="45" y1="58" x2="36" y2="80" stroke="#16a34a" stroke-width="4"/><line x1="45" y1="58" x2="55" y2="80" stroke="#16a34a" stroke-width="4"/></svg>`,
+      pjokTendangGawang: `<svg viewBox="0 0 150 90" class="w-36 h-22 mx-auto"><rect x="102" y="25" width="36" height="50" fill="none" stroke="#475569" stroke-width="3"/><circle cx="42" cy="22" r="8" fill="#fbbf24"/><line x1="42" y1="30" x2="42" y2="56" stroke="#0284c7" stroke-width="4"/><line x1="42" y1="56" x2="34" y2="80" stroke="#0284c7" stroke-width="4"/><line x1="42" y1="56" x2="62" y2="68" stroke="#0284c7" stroke-width="4"/><circle cx="72" cy="70" r="7" fill="#1e293b"/><path d="M80 68 L98 55" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,3"/></svg>`,
+      pjokGiringKaki: `<svg viewBox="0 0 130 90" class="w-32 h-22 mx-auto"><circle cx="50" cy="22" r="8" fill="#fbbf24"/><line x1="50" y1="30" x2="50" y2="56" stroke="#e11d48" stroke-width="4"/><line x1="50" y1="56" x2="40" y2="80" stroke="#e11d48" stroke-width="4"/><line x1="50" y1="56" x2="62" y2="74" stroke="#e11d48" stroke-width="4"/><circle cx="72" cy="75" r="8" fill="#1e293b"/></svg>`,
+      pjokRobohMenara: `<svg viewBox="0 0 150 90" class="w-36 h-22 mx-auto"><rect x="100" y="62" width="14" height="18" fill="#94a3b8" stroke="#475569" stroke-width="2"/><rect x="116" y="62" width="14" height="18" fill="#94a3b8" stroke="#475569" stroke-width="2"/><rect x="108" y="44" width="14" height="18" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><circle cx="38" cy="24" r="8" fill="#fbbf24"/><line x1="38" y1="32" x2="38" y2="58" stroke="#0284c7" stroke-width="4"/><line x1="38" y1="58" x2="30" y2="80" stroke="#0284c7" stroke-width="4"/><line x1="38" y1="58" x2="48" y2="80" stroke="#0284c7" stroke-width="4"/><circle cx="75" cy="52" r="7" fill="#ef4444"/></svg>`
+    };
+
+    /* =========================================================================
+       3. BANK DATA KHUSUS KELAS 1 (7 MATA PELAJARAN, PAI KHUSUS KELAS I)
+       ========================================================================= */
+    const SUBJECTS_DATA = [
+      {
+        id: 'banjar',
+        title: 'Budaya dan Bahasa Banjar',
+        schedule: 'Selasa, 01 Desember 2026',
+        time: '10.00 - 11.30 WITA',
+        icon: '🛶',
+        color: 'from-amber-400 to-orange-500',
+        border: 'border-amber-300',
+        durationMinutes: 90,
+        questions: [
+          { q: "Tokoh dalam kisah 'Warik wan Kukura' adalah ....", options: ["A. Warik wan Kukura", "B. Harimau wan Kancil", "C. Hadangan wan Burung", "D. Iwak wan Katak"], answer: 0, explanation: "Kisah rakyat Banjar 'Warik wan Kukura' menceritakan persahabatan Warik (monyet) dan Kukura (kura-kura)." },
+          { q: "Nang baimbai batanam puhun pisang mahuli adalah ....", options: ["A. Kukura saurangan", "B. Warik wan Kukura", "C. Warik saurangan", "D. Kukura wan Kancil"], answer: 1, explanation: "Warik wan Kukura baimbai (bersama-sama) menanam pohon pisang mahuli." },
+          { q: "Tokoh nang panyabar wan hakun manulungi kawannya nang tagugur adalah ....", options: ["A. Warik", "B. Pisang", "C. Kukura", "D. Puhun"], answer: 2, explanation: "Kukura bersikap sabar dan menolong Warik ketika terjatuh." },
+          { q: "Tokoh nang manculasi kawannya wan mamakan habis buah pisang adalah ....", options: ["A. Kukura", "B. Warik", "C. Haruan", "D. Pipit"], answer: 1, explanation: "Warik memakan buah pisang sendiri sampai habis tanpa berbagi." },
+          { q: "Puhun pisang nang ditanam Warik wan Kukura bangaran pisang ....", options: ["A. Mahuli", "B. Kapuk", "C. Raja", "D. Ambun"], answer: 0, explanation: "Pohon pisang yang ditanam bersama bernama pisang mahuli." },
+          { q: "Puhun pisang ampun Kukura tumbuh subur, buahnya bamula masak bawarna ....", options: ["A. habang", "B. hirang", "C. kuning", "D. biru"], answer: 2, explanation: "Buah pisang yang sudah masak berwarna kuning." },
+          { q: "Puhun pisang ampun Warik kada lawas ....", options: ["A. babuah labat", "B. tumbuh tinggi", "C. masak kuning", "D. mati"], answer: 3, explanation: "Pohon pisang milik Warik mati karena tidak dirawat dengan baik." },
+          { q: "Imbah kakanyangan mamakan pisang, Warik taguring lalu inya ....", options: ["A. tagugur matan atas puhun", "B. bukah ka hutan", "C. mananam pisang lagi", "D. mambari pisang ka Kukura"], answer: 0, explanation: "Setelah kekenyangan dan tertidur, Warik terjatuh dari atas pohon." },
+          { q: "Marga buah pisangnya habis dimakan Warik, Kukura lalu ....", options: ["A. tatawa himung", "B. manangis", "C. taguring", "D. banyanyi"], answer: 1, explanation: "Kukura bersedih dan menangis karena buah pisangnya habis dimakan Warik." },
+          { q: "Imbah ditulungi Kukura, Warik marasa salah lalu inya ....", options: ["A. sarikan wan Kukura", "B. bukah bajauh", "C. maminta maap", "D. mamakan pisang lagi"], answer: 2, explanation: "Setelah ditolong, Warik sadar salah dan meminta maaf kepada Kukura." },
+          { q: "Kesimpulan matan kisah 'Warik wan Kukura' adalah ....", options: ["A. kita kada bulih manculasi kawan wan harus hakun mamaapakan", "B. kita bulih maambil buah ampun kawan sampai habis", "C. amun kawan tagugur kada parlu ditulungi", "D. batanam puhun pisang itu gawian nang ngalih"], answer: 0, explanation: "Kita tidak boleh serakah/mencurangi teman dan harus mau memaafkan." },
+          { q: "Pamainan tradisional baasinan kawa jua disambat ....", options: ["A. balogo", "B. bahadangan", "C. bagasing", "D. bakasti"], answer: 1, explanation: "Permainan tradisional baasinan disebut juga bahadangan." },
+          { q: "Disambat bahadangan asal katanya 'hadang', nang artinya ....", options: ["A. bukah", "B. luncat", "C. jaga", "D. duduk"], answer: 2, explanation: "Kata 'hadang' dalam bahasa Banjar berarti menjaga atau menghadang." },
+          { q: "Alat nang disiapakan gasan maulah garis kotak di lapangan baasinan adalah ....", options: ["A. kapur", "B. kertas", "C. daun", "D. banyu"], answer: 0, explanation: "Garis kotak permainan baasinan dibuat menggunakan kapur." },
+          { q: "Amun bamain baasinan bakalompok, paling sadikit dimainakan ulih ....", options: ["A. 2 urang", "B. 3 urang", "C. 4 urang", "D. 6 urang"], answer: 3, explanation: "Baasinan dimainkan berkelompok, paling sedikit 6 orang (2 kelompok masing-masing 3 orang)." },
+          { q: "Sebelum bamain baasinan, katua kalompok manantuakan nang manang wan nang kalah lawan cara ....", options: ["A. bapingsut atawa basiun", "B. banyanyi baimbai", "C. manggambar garis", "D. baduduk di lapangan"], answer: 0, explanation: "Penentuan giliran/pemenang awal dilakukan dengan bapingsut (suit) atau basiun." },
+          { q: "Amun tiap kalompok ada 3 pamain, lapangan digarisi manjadi ....", options: ["A. 2 kotak", "B. 4 kotak", "C. 6 kotak", "D. 8 kotak"], answer: 1, explanation: "Jika tiap kelompok ada 3 pemain, lapangan umumnya digarisi menjadi 4 kotak." },
+          { q: "Amun pamain tajapai ulih buhan panjaga, maka pamain kalah wan kalompoknya ....", options: ["A. manyambat asiiin", "B. bulik ka rumah", "C. bahurupan jadi panjaga", "D. manambah garis kotak"], answer: 2, explanation: "Jika pemain tersentuh penjaga, pemain kalah dan kelompoknya bergantian menjadi penjaga." },
+          { q: "Bila pamain kawa babulik maliwati garis pamulaan, inya manyambat ....", options: ["A. Horeee!", "B. Hadang!", "C. Selesai!", "D. Asiin!"], answer: 3, explanation: "Pemain yang berhasil melewati garis hingga kembali ke awal berseru 'Asiin!'." },
+          { q: "Amun kita rajin bamain baasinan, garakan awak kita malatih supaya awak ....", options: ["A. sehat wan sigar", "B. lakas uyuh", "C. panggaringan", "D. mangantuk"], answer: 0, explanation: "Bermain baasinan melatih tubuh agar sehat dan bugar (sigar)." },
+          { q: "Selain maulah hati himung, baasinan jua malatih ....", options: ["A. sarikan wan kawan", "B. karjasama wan kajujuran", "C. main curang", "D. bakalahi"], answer: 1, explanation: "Baasinan melatih kerja sama tim dan kejujuran." },
+          { q: "Kalah manang dalam bamainan itu biasa haja, jadi kita kada bulih ....", options: ["A. tatawa", "B. bapingsut", "C. basarikan", "D. bajaga"], answer: 2, explanation: "Dalam permainan kita tidak boleh marah-marah (basarikan)." },
+          { q: "Amun bahu ikam tajapai panjaga waktu bamain baasinan, sikap jujur nang harus digawi adalah ....", options: ["A. tatap bukah tarus supaya manang", "B. manyalahakan panjaga", "C. sarikan lalu ampih bamain", "D. maakui kalah wan baganti jadi panjaga"], answer: 3, explanation: "Sikap jujur adalah mengakui terkena sentuhan dan berganti peran menjaga." },
+          { q: "Kanapa buhan panjaga garis harus bakarjasama waktu manjaga kotak baasinan?", options: ["A. Supaya kalompok pamain kada nyaman maliwati garis", "B. Supaya lapangan manjadi makin libar", "C. Supaya kapur garis kada lakas habis", "D. Supaya pamain lakas manyambat asiiin"], answer: 0, explanation: "Penjaga bekerja sama agar lawan tidak mudah melewati garis penjagaan." },
+          { q: "Cuk-cuk bimbi bimbiku dalam ....", options: ["A. sarunai", "B. banua", "C. hutan", "D. rumah"], answer: 0, explanation: "Lirik lagu anak Banjar berbunyi 'Cuk-cuk bimbi, bimbiku dalam sarunai'." },
+          { q: "Dalam lagu Cuk-cuk Bimbi, muhanya marangut takulibi kaya panai marga tangannya ....", options: ["A. kadinginan", "B. tacucuk sakit", "C. basah", "D. rigat"], answer: 1, explanation: "Tangannya tertusuk (tacucuk) duri/benda sehingga terasa sakit." },
+          { q: "Makna pamainan lagu Cuk-cuk Bimbi maingatakan kita supaya kada bulih ....", options: ["A. banyanyi baimbai", "B. manulungi kuitan", "C. maambil ampun urang", "D. batanam puhun"], answer: 2, explanation: "Lagu Cuk-cuk Bimbi mengingatkan kita agar tidak mengambil milik orang lain." },
+          { q: "Amun kita maambil barang ampun urang lain, kena kita cagar ....", options: ["A. himung", "B. sigar", "C. manang", "D. manyasal"], answer: 3, explanation: "Perbuatan mengambil barang orang lain akan membawa penyesalan (manyasal)." },
+          { q: "Ikam malihat pahapus ampun kawan tatinggal di meja. Sikap nang sasuai lawan makna lagu Cuk-cuk Bimbi adalah ....", options: ["A. manyimpani di dalam tas", "B. mambulikakan ka kawan nang baisi", "C. mambuang ka luar kelas", "D. maakui pahapus itu ampun saurangan"], answer: 1, explanation: "Penghapus teman yang tertinggal sebaiknya dikembalikan kepada pemiliknya." },
+          { q: "Pelajaran nang kawa diambil matan sajak lagu Cuk-cuk Bimbi gasan kahidupan sahari-hari adalah ....", options: ["A. gawian kada baik pasti mambawa panyasalan di kaina hari", "B. bamainan sambil banyanyi maulah tangan sakit", "C. kita harus banyanyi nyaring supaya didangar kawan", "D. barang ampun kawan bulih diambil bila kada dilihat"], answer: 0, explanation: "Perbuatan tidak baik pasti akan membawa penyesalan di kemudian hari." }
+        ]
+      },
+      {
+        id: 'arab',
+        title: 'Bahasa Arab',
+        schedule: 'Kamis, 03 Desember 2026',
+        time: '08.00 - 09.30 WITA',
+        icon: '🕌',
+        color: 'from-emerald-400 to-teal-500',
+        border: 'border-emerald-300',
+        durationMinutes: 90,
+        questions: [
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١. مَا اسْمُكَ ؟ اسْمِي .....</span>`, options: [`<span class="font-arab text-2xl">أ. أَحْمَدُ</span>`, `<span class="font-arab text-2xl">ب. عَائِشَةُ</span>`, `<span class="font-arab text-2xl">ج. زَيْنَبُ</span>`], answer: 0, explanation: "Kata tanya 'ما اسمك' (dengan fathah) ditujukan untuk laki-laki, sehingga jawabannya 'أَحْمَدُ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢. مَا اسْمُكِ ؟ اسْمِي .....</span>`, options: [`<span class="font-arab text-2xl">أ. أَحْمَدُ</span>`, `<span class="font-arab text-2xl">ب. عَائِشَةُ</span>`, `<span class="font-arab text-2xl">ج. عُمَرُ</span>`], answer: 1, explanation: "Kata tanya 'ما اسمكِ' (dengan kasrah) ditujukan untuk perempuan, jawabannya 'عَائِشَةُ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٣. مَا اسْمُكَ = .....</span>`, options: ["أ. siapa nama kamu", "ب. siapa kamu", "ج. dari mana kamu"], answer: 0, explanation: "'مَا اسْمُكَ' artinya 'siapa nama kamu'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٤. مَنْ أَنْتَ = .....</span>`, options: ["أ. dari mana kamu", "ب. siapa kamu", "ج. siapa nama kamu"], answer: 1, explanation: "'مَنْ أَنْتَ' artinya 'siapa kamu'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٥. مَنْ أَنْتِ ؟ أَنَا .....</span>`, options: [`<span class="font-arab text-2xl">أ. مُدَرِّسَةٌ</span>`, `<span class="font-arab text-2xl">ب. تِلْمِيْذَةٌ</span>`, `<span class="font-arab text-2xl">ج. تِلْمِيْذٌ</span>`], answer: 1, explanation: "'مَنْ أَنْتِ' untuk murid perempuan, jawabannya 'أَنَا تِلْمِيْذَةٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٦. مَنْ أَنْتَ ؟ أَنَا .....</span>`, options: [`<span class="font-arab text-2xl">أ. تِلْمِيْذٌ</span>`, `<span class="font-arab text-2xl">ب. تِلْمِيْذَةٌ</span>`, `<span class="font-arab text-2xl">ج. مُدَرِّسَةٌ</span>`], answer: 0, explanation: "'مَنْ أَنْتَ' untuk murid laki-laki, jawabannya 'أَنَا تِلْمِيْذٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٧. ..... ؟ اسْمِي حَمِيْدٌ</span>`, options: [`<span class="font-arab text-2xl">أ. مَا اسْمُكَ</span>`, `<span class="font-arab text-2xl">ب. مَا اسْمُكِ</span>`, `<span class="font-arab text-2xl">ج. مَنْ أَنْتَ</span>`], answer: 0, explanation: "Pertanyaan untuk jawaban nama laki-laki 'حَمِيْدٌ' adalah 'مَا اسْمُكَ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٨. ..... أَنْتَ ؟ أَنَا تِلْمِيْذٌ</span>`, options: [`<span class="font-arab text-2xl">أ. أَنَا</span>`, `<span class="font-arab text-2xl">ب. مَا</span>`, `<span class="font-arab text-2xl">ج. مَنْ</span>`], answer: 2, explanation: "Kata tanya 'مَنْ' (siapa) digunakan untuk menanyakan orang/diri." },
+          { q: "9. Bahasa Arab dari kalimat <strong>'Namaku Zainab'</strong> adalah ....", options: [`<span class="font-arab text-2xl">أ. اسْمِي يُونُسُ</span>`, `<span class="font-arab text-2xl">ب. اسْمِي عُمَرُ</span>`, `<span class="font-arab text-2xl">ج. اسْمِي زَيْنَبُ</span>`], answer: 2, explanation: "'Namaku Zainab' adalah 'اسْمِي زَيْنَبُ'." },
+          { q: "10. Bahasa Arab dari kalimat <strong>'Saya seorang murid'</strong> adalah ....", options: [`<span class="font-arab text-2xl">أ. أَنَا مِنْ سُوْرَاكَرْتَا</span>`, `<span class="font-arab text-2xl">ب. أَنَا تِلْمِيْذٌ</span>`, `<span class="font-arab text-2xl">ج. أَنَا أَحْمَدُ</span>`], answer: 1, explanation: "'Saya seorang murid' adalah 'أَنَا تِلْمِيْذٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١١. أُسْرَةٌ = .....</span>`, options: ["أ. ayah", "ب. keluarga", "ج. ibu"], answer: 1, explanation: "'أُسْرَةٌ' artinya keluarga." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٢. أُمٌّ = .....</span>`, options: ["أ. paman", "ب. nenek", "ج. ibu"], answer: 2, explanation: "'أُمٌّ' artinya ibu." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٣. أَبٌ = .....</span>`, options: ["أ. kakek", "ب. ayah", "ج. nenek"], answer: 1, explanation: "'أَبٌ' artinya ayah." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٤. جَدٌّ = .....</span>`, options: ["أ. ibu", "ب. kakek", "ج. nenek"], answer: 1, explanation: "'جَدٌّ' artinya kakek." },
+          { q: "15. Bahasa Arab dari <strong>'Nenek'</strong> adalah ....", options: [`<span class="font-arab text-2xl">أ. ابْنٌ</span>`, `<span class="font-arab text-2xl">ب. جَدٌّ</span>`, `<span class="font-arab text-2xl">ج. جَدَّةٌ</span>`], answer: 2, explanation: "'Nenek' dalam bahasa Arab adalah 'جَدَّةٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٦. ..... أَبِي</span>`, options: [`<span class="font-arab text-2xl">أ. هٰذِهِ</span>`, `<span class="font-arab text-2xl">ب. هٰذَا</span>`, `<span class="font-arab text-2xl">ج. تِلْكَ</span>`], answer: 1, explanation: "Kata tunjuk dekat muzakkar (laki-laki) untuk 'أَبِي' adalah 'هٰذَا'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٧. ..... جَدَّتِي</span>`, options: [`<span class="font-arab text-2xl">أ. ذٰلِكَ</span>`, `<span class="font-arab text-2xl">ب. هٰذَا</span>`, `<span class="font-arab text-2xl">ج. هٰذِهِ</span>`], answer: 2, explanation: "Kata tunjuk dekat muannats (perempuan) untuk 'جَدَّتِي' adalah 'هٰذِهِ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٨. هٰذِهِ أُمِّي .... مُدَرِّسَةٌ</span>`, options: [`<span class="font-arab text-2xl">أ. هُوَ</span>`, `<span class="font-arab text-2xl">ب. هِيَ</span>`, `<span class="font-arab text-2xl">ج. أَنَا</span>`], answer: 1, explanation: "Kata ganti orang ketiga perempuan (dia perempuan) untuk ibu adalah 'هِيَ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">١٩. هٰذَا عَمِّي .... طَبِيْبٌ</span>`, options: [`<span class="font-arab text-2xl">أ. هُوَ</span>`, `<span class="font-arab text-2xl">ب. هِيَ</span>`, `<span class="font-arab text-2xl">ج. أَنَا</span>`], answer: 0, explanation: "Kata ganti orang ketiga laki-laki (dia laki-laki) untuk paman adalah 'هُوَ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢٠. هٰذَا صَدِيْقِي .... عُمَرُ</span>`, options: [`<span class="font-arab text-2xl">أ. اسْمُهَا</span>`, `<span class="font-arab text-2xl">ب. اسْمُهُ</span>`, `<span class="font-arab text-2xl">ج. اسْمِي</span>`], answer: 1, explanation: "'اسْمُهُ' artinya namanya (untuk laki-laki)." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢١. هِوَايَةُ عَائِشَةَ .....</span>`, visual: `<div class="text-6xl text-center py-2">👧📖</div>`, options: [`<span class="font-arab text-2xl">أ. رَقْصٌ</span>`, `<span class="font-arab text-2xl">ب. رَسْمٌ</span>`, `<span class="font-arab text-2xl">ج. قِرَاءَةٌ</span>`], answer: 2, explanation: "Gambar menunjukkan membaca buku, dalam bahasa Arab 'قِرَاءَةٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢٢. هِوَايَتِي .....</span>`, visual: `<div class="text-6xl text-center py-2">🎨🖌️</div>`, options: [`<span class="font-arab text-2xl">أ. غِنَاءٌ</span>`, `<span class="font-arab text-2xl">ب. رَسْمٌ</span>`, `<span class="font-arab text-2xl">ج. رَقْصٌ</span>`], answer: 1, explanation: "Gambar menunjukkan melukis/menggambar, dalam bahasa Arab 'رَسْمٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢٣. هِوَايَتِي .....</span>`, visual: `<div class="text-6xl text-center py-2">✍️📝</div>`, options: [`<span class="font-arab text-2xl">أ. كِتَابَةٌ</span>`, `<span class="font-arab text-2xl">ب. رَسْمٌ</span>`, `<span class="font-arab text-2xl">ج. قِرَاءَةٌ</span>`], answer: 0, explanation: "Gambar menunjukkan menulis, dalam bahasa Arab 'كِتَابَةٌ'." },
+          { q: `<span class="font-arab text-2xl sm:text-3xl block text-right">٢٤. هِوَايَةٌ = .....</span>`, options: ["أ. hobi", "ب. olahraga", "ج. keluarga"], answer: 0, explanation: "'هِوَايَةٌ' artinya hobi." },
+          { q: "25. Bahasa Arab gambar di bawah ini adalah ....", visual: `<div class="text-6xl text-center py-2">⚽🏃‍♂️</div>`, options: [`<span class="font-arab text-2xl">أ. هِوَايَةٌ</span>`, `<span class="font-arab text-2xl">ب. رِيَاضَةٌ</span>`, `<span class="font-arab text-2xl">ج. كُرَةٌ</span>`], answer: 1, explanation: "Gambar menunjukkan olahraga, dalam bahasa Arab 'رِيَاضَةٌ'." }
+        ]
+      },
+      {
+        id: 'pai_kelas1',
+        title: 'Pendidikan Agama Islam (PAI) Kelas I',
+        schedule: 'ASAS Ganjil Kelas I',
+        time: '08.00 - 09.30 WITA',
+        icon: '📖',
+        color: 'from-teal-400 to-cyan-500',
+        border: 'border-teal-300',
+        durationMinutes: 90,
+        questions: [
+          { q: `Huruf hijaiah yang berharakat tasydid dibaca ganda. Lafal <span class="font-arab-inline font-bold">رَبِّكَ</span> dibaca ....`, options: ["A. rabbika", "B. rabika", "C. rabikka"], answer: 0, explanation: "Huruf ba berharakat tasydid dibaca ganda/menekan: rabbika." },
+          { q: "Salah satu tanda baca huruf hijaiah adalah sukun. Berikut yang merupakan tanda baca sukun adalah ....", visual: `<div class="text-center font-bold text-slate-600">Simbol Sukun (ـْـ)</div>`, options: [`A. <span class="font-arab text-3xl">سْ</span>`, `B. <span class="font-arab text-3xl">سُ</span>`, `C. <span class="font-arab text-3xl">سَ</span>`], answer: 0, explanation: "Tanda sukun berbentuk bulat kecil di atas huruf (ـْـ), seperti pada سْ." },
+          { q: `Perhatikan huruf-huruf hijaiah berikut: <span class="font-arab-inline font-bold">فَ سٍ قٌ</span>. Huruf qaf (<span class="font-arab-inline font-bold">قٌ</span>) berharakat ....`, options: ["A. fathatain", "B. kasratain", "C. dammatain"], answer: 2, explanation: "Harakat bunyi '-un' pada قٌ disebut dammatain." },
+          { q: "Manakah huruf yang berharakat kasrah?", options: [`A. <span class="font-arab text-3xl">تِ</span>`, `B. <span class="font-arab text-3xl">تَ</span>`, `C. <span class="font-arab text-3xl">تُ</span>`], answer: 0, explanation: "Harakat kasrah terletak di bawah huruf dan berbunyi 'i', seperti تِ." },
+          { q: "Berikut yang termasuk bunyi dari dhommah tain adalah ....", options: ["A. in", "B. an", "C. un"], answer: 2, explanation: "Dhammatain (ـٌ) berbunyi 'un'." },
+          { q: `Perhatikan ayat berikut: <span class="font-arab text-2xl block text-right my-1">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ</span> Ayat tersebut terdapat dalam surah Al-Fatihah ayat ....`, options: ["A. pertama", "B. kedua", "C. ketiga"], answer: 1, explanation: "'Alhamdulillahi rabbil 'alamin' adalah ayat kedua surah Al-Fatihah." },
+          { q: "Aisyah sedang melaksanakan salat. Surah yang wajib dibaca oleh Aisyah adalah surah ....", options: ["A. Al-Fatihah", "B. An-Nas", "C. Al-Ikhlas"], answer: 0, explanation: "Membaca surah Al-Fatihah adalah rukun salat yang wajib dibaca pada setiap rakaat." },
+          { q: "Berikut yang termasuk perilaku mengamalkan surah Al-Fatihah adalah ....", options: ["A. Sarah tidak mau belajar membaca Al-Qur'an.", "B. Umar selalu bersyukur kepada Allah Swt.", "C. Hanif salat di akhir waktu karena malas."], answer: 1, explanation: "Bersyukur memuji Allah (Alhamdulillah) adalah pengamalan surah Al-Fatihah." },
+          { q: `Lafal yang <strong>tidak</strong> termasuk lafal surah Al-Fatihah adalah ....`, options: ["A. مٰلِكِ يَوْمِ الدِّيْنِ", "B. اَلرَّحْمٰنِ الرَّحِيْمِ", "C. اَللّٰهُ الصَّمَدُ"], answer: 2, explanation: "'Allahu ash-shamad' terdapat dalam surah Al-Ikhlas, bukan surah Al-Fatihah." },
+          { q: "Saat salat berjamaah, Raka melihat temannya tidak tertib. Sikap Raka sebaiknya ....", options: ["A. mengingatkan temannya dengan santun.", "B. memarahi temannya setelah salat.", "C. membiarkan temannya terus bermain."], answer: 0, explanation: "Mengingatkan teman dengan cara santun adalah akhlak terpuji." },
+          { q: `Urutan lafal yang sesuai dengan surah Al-Fatihah ayat keenam (1. الْمُسْتَقِيْمَ, 2. الصِّرَاطَ, 3. اِهْدِنَا) adalah ....`, options: ["A. 1) - 2) - 3)", "B. 2) - 1) - 3)", "C. 3) - 2) - 1)"], answer: 2, explanation: "Urutan yang benar: اِهْدِنَا (3) الصِّرَاطَ (2) الْمُسْتَقِيْمَ (1)." },
+          { q: "Jamal hendak melaksanakan salat. Surah yang wajib dibaca oleh Jamal adalah ....", options: ["A. surah Al-Ikhlas", "B. surah Al-Falaq", "C. surah Al-Fatihah"], answer: 2, explanation: "Surah Al-Fatihah wajib dibaca dalam salat." },
+          { q: `Lanjutan ayat <span class="font-arab-inline font-bold">اِيَّاكَ نَعْبُدُ وَاِيَّاكَ .....</span> adalah ....`, options: [`<span class="font-arab text-2xl">A. نَسْتَعِيْنُ</span>`, `<span class="font-arab text-2xl">B. الرَّحِيْمِ</span>`, `<span class="font-arab text-2xl">C. الضَّاۤلِّيْنَ</span>`], answer: 0, explanation: "Lanjutannya adalah 'نَسْتَعِيْنُ' (nasta'in)." },
+          { q: `Hafiz membaca lafal <span class="font-arab-inline font-bold">فِيْهِ</span>. Lafal tersebut dibaca ....`, options: ["A. fiiha", "B. fiihi", "C. biihi"], answer: 1, explanation: "Lafal 'فِيْهِ' dibaca 'fiihi'." },
+          { q: "Ali menulis huruf 'ain, mim, dan lam. Tulisan yang tepat adalah ....", options: [`<span class="font-arab text-2xl">A. ع - م - ل</span>`, `<span class="font-arab text-2xl">B. غ - م - ل</span>`, `<span class="font-arab text-2xl">C. ع - ن - ل</span>`], answer: 0, explanation: "Huruf 'ain (ع), mim (م), dan lam (ل)." },
+          { q: `Huruf <span class="font-arab-inline font-bold">ج</span> dibaca ....`, options: ["A. jim", "B. shad", "C. sin"], answer: 0, explanation: "Huruf ج dibaca 'jim'." },
+          { q: "Harakat yang termasuk dalam tanwin adalah ....", options: ["A. fathah", "B. dammah", "C. fathatain"], answer: 2, explanation: "Fathatain (ـً) adalah salah satu harakat tanwin." },
+          { q: `Huruf berharakat kasrah (<span class="font-arab-inline font-bold">بِ</span>) berbunyi ....`, visual: `<div class="text-center font-arab text-3xl">بِ</div>`, options: ["A. u", "B. a", "C. i"], answer: 2, explanation: "Kasrah berbunyi 'i'." },
+          { q: "Berikut yang merupakan harakat tasydid adalah ....", visual: `<div class="text-center font-bold text-slate-600">Simbol Tasydid (ـّـ)</div>`, options: [`A. <span class="font-arab text-3xl">بّ</span>`, `B. <span class="font-arab text-3xl">بْ</span>`, `C. <span class="font-arab text-3xl">بً</span>`], answer: 0, explanation: "Harakat tasydid berbentuk seperti kepala sin kecil di atas huruf (ـّـ)." },
+          { q: `<span class="font-arab text-2xl block text-right my-1">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span> Ayat tersebut dalam surah Al-Fatihah ayat ke-....`, options: ["A. 1", "B. 3", "C. 5"], answer: 0, explanation: "Bismillahirrahmanirrahim adalah ayat pertama surah Al-Fatihah." },
+          { q: "Hanan percaya bahwa Allah Maha Esa. Hanan telah menerapkan syahadat ....", options: ["A. tauhid", "B. rasul", "C. syahadatain"], answer: 0, explanation: "Syahadat tauhid menegaskan keesaan Allah Swt." },
+          { q: "Allah Swt. adalah Tuhan yang wajib kita sembah. Jadi, kita harus .... perintah Allah Swt.", options: ["A. mematuhi", "B. menjauhi", "C. melanggar"], answer: 0, explanation: "Sebagai hamba, kita wajib mematuhi perintah Allah Swt." },
+          { q: "Syirik artinya .... Allah Swt.", options: ["A. menyembah", "B. menyekutukan", "C. mematuhi"], answer: 1, explanation: "Syirik artinya menyekutukan Allah dengan sesuatu yang lain." },
+          { q: "Cara menerapkan kalimat syahadat rasul (1. Sering berbohong, 2. Gemar menolong, 3. Memaafkan teman) adalah ....", options: ["A. 1) dan 2)", "B. 1) dan 3)", "C. 2) dan 3)"], answer: 2, explanation: "Meneladani akhlak Rasulullah Saw. antara lain gemar menolong dan memaafkan teman." },
+          { q: "Yang <strong>bukan</strong> tugas Nabi Muhammad Saw. (1. Membimbing manusia, 2. Melupakan manusia, 3. Memperbaiki akhlak) adalah ....", options: ["A. 1)", "B. 2)", "C. 3)"], answer: 1, explanation: "Nabi Muhammad Saw. diutus untuk membimbing dan memperbaiki akhlak manusia." },
+          { q: "Contoh perilaku penerapan dua kalimat syahadat (1. Menyontek, 2. Berkata jujur, 3. Gemar membaca Al-Qur'an) adalah ....", options: ["A. 1) dan 2)", "B. 1) dan 3)", "C. 2) dan 3)"], answer: 2, explanation: "Berkata jujur dan gemar membaca Al-Qur'an adalah perilaku terpuji." },
+          { q: "Amir mendapat juara satu dalam lomba azan. Kalimat yang sebaiknya diucapkan oleh Amir adalah ....", options: ["A. basmalah", "B. hamdalah", "C. taawuz"], answer: 1, explanation: "Saat mendapat nikmat atau keberhasilan, kita mengucapkan hamdalah (Alhamdulillah)." },
+          { q: `<span class="font-arab-inline font-bold">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</span> dinamakan bacaan ....`, options: ["A. basmalah", "B. hamdalah", "C. taawuz"], answer: 0, explanation: "Bacaan tersebut dinamakan basmalah." },
+          { q: "Tania hendak membantu ibunya menyapu. Kalimat tayibah yang dapat diucapkan Tania adalah ....", options: ["A. taawuz", "B. hamdalah", "C. basmalah"], answer: 2, explanation: "Sebelum memulai pekerjaan baik, kita mengucapkan basmalah." },
+          { q: "Yang <strong>bukan</strong> hikmah membaca basmalah (1. Dimudahkan Allah, 2. Sombong, 3. Mudah marah) adalah ....", options: ["A. 1) dan 2)", "B. 1) dan 3)", "C. 2) dan 3)"], answer: 2, explanation: "Sombong dan mudah marah bukan hikmah membaca basmalah." }
+        ]
+      },
+      {
+        id: 'pjok',
+        title: 'PJOK',
+        schedule: 'Kamis, 3 Desember 2026',
+        time: '10.00 - 11.30 WITA',
+        icon: '⚽',
+        color: 'from-rose-400 to-pink-500',
+        border: 'border-rose-300',
+        durationMinutes: 90,
+        questions: [
+          { q: "Gerak non lokomotor adalah gerak ....", options: ["A. di tempat", "B. berpindah tempat", "C. berlari"], answer: 0, explanation: "Gerak non lokomotor adalah gerak tubuh yang dilakukan di tempat tanpa berpindah." },
+          { q: "Yang merupakan contoh gerakan non lokomotor adalah ....", options: [`<div>A. Mengayun lengan di tempat ${SVG_ASSETS.pjokNonLokomotor}</div>`, `<div>B. Berlari ke depan ${SVG_ASSETS.pjokBerlari}</div>`, "C. Berjalan keliling lapangan"], answer: 0, explanation: "Mengayun lengan di tempat tidak berpindah tempat." },
+          { q: "Mengayunkan lengan ke samping melatih ....", options: ["A. keseimbangan", "B. otot bahu", "C. kecepatan"], answer: 1, explanation: "Mengayunkan lengan melatih kelenturan dan kekuatan otot bahu." },
+          { q: "Gerakan meliukkan badan yaitu ....", options: [`<div>A. Meliukkan badan ke samping ${SVG_ASSETS.pjokMeliuk}</div>`, `<div>B. Membungkukkan badan ${SVG_ASSETS.pjokMembungkuk}</div>`, `<div>C. Berlari cepat ${SVG_ASSETS.pjokBerlari}</div>`], answer: 0, explanation: "Gerakan meliukkan badan melenturkan tubuh ke samping." },
+          { q: "Gerakan meliukkan badan melatih otot ....", options: ["A. pinggang", "B. lengan", "C. bahu"], answer: 0, explanation: "Meliukkan badan melatih otot pinggang." },
+          { q: "Pandangan saat mengayunkan lengan ke atas adalah ....", options: ["A. ke depan", "B. ke samping", "C. ke bawah"], answer: 0, explanation: "Pandangan mata tetap lurus ke depan agar seimbang." },
+          { q: "Gerakan membungkuk adalah ....", options: [`<div>A. Membungkukkan badan ke depan ${SVG_ASSETS.pjokMembungkuk}</div>`, `<div>B. Meliuk ke samping ${SVG_ASSETS.pjokMeliuk}</div>`, `<div>C. Duduk menjangkau kaki ${SVG_ASSETS.pjokDudukJangkau}</div>`], answer: 0, explanation: "Membungkuk adalah menekuk badan ke arah depan." },
+          { q: "Posisi kaki saat mengayun lengan ke samping adalah ....", options: ["A. rapat", "B. dibuka selebar bahu", "C. ditekuk"], answer: 1, explanation: "Kaki dibuka selebar bahu agar posisi tubuh mantap." },
+          { q: "Gerakan duduk dan menjangkau ujung kaki adalah ....", options: [`<div>A. Duduk kaki lurus tangan menjangkau ujung kaki ${SVG_ASSETS.pjokDudukJangkau}</div>`, `<div>B. Berdiri membungkuk ${SVG_ASSETS.pjokMembungkuk}</div>`, `<div>C. Mengayun lengan ${SVG_ASSETS.pjokNonLokomotor}</div>`], answer: 0, explanation: "Duduk dengan kaki lurus ke depan lalu menjangkau ujung kaki." },
+          { q: "Kegiatan di samping adalah ....", visual: SVG_ASSETS.pjokEstafetBola, options: ["A. lari di tempat", "B. estafet bola", "C. membungkuk"], answer: 1, explanation: "Gambar menunjukkan kegiatan mengoper/estafet bola." },
+          { q: "Gerak lokomotor adalah gerak ....", options: ["A. di tempat", "B. berpindah tempat", "C. berdiri"], answer: 1, explanation: "Gerak lokomotor adalah gerak yang disertai perpindahan tempat." },
+          { q: "Yang merupakan contoh gerakan lokomotor adalah ....", options: [`<div>A. Berlari berpindah tempat ${SVG_ASSETS.pjokBerlari}</div>`, `<div>B. Mengayun lengan di tempat ${SVG_ASSETS.pjokNonLokomotor}</div>`, `<div>C. Meliukkan badan di tempat ${SVG_ASSETS.pjokMeliuk}</div>`], answer: 0, explanation: "Berlari membuat tubuh berpindah tempat." },
+          { q: "Gerakan paling dasar adalah ....", options: ["A. membungkuk", "B. merangkak", "C. berjalan"], answer: 2, explanation: "Berjalan adalah gerak lokomotor dasar sehari-hari." },
+          { q: "Saat berjalan, tangan ikut ....", options: ["A. berayun ke samping", "B. memegang kaki", "C. diangkat ke atas"], answer: 0, explanation: "Saat berjalan, tangan berayun wajar di samping badan." },
+          { q: "Gerak merangkak dilakukan dengan ....", options: ["A. kaki dan kepala", "B. tangan saja", "C. tangan dan lutut"], answer: 2, explanation: "Merangkak bertumpu pada telapak tangan dan lutut." },
+          { q: "Saat berlari badan harus ....", options: ["A. condong ke depan", "B. tegak diam", "C. membungkuk"], answer: 0, explanation: "Badan sedikit condong ke depan saat berlari." },
+          { q: "Melompat membuat tubuh kita menjadi ....", options: ["A. lelah", "B. lesu", "C. kuat"], answer: 2, explanation: "Melompat melatih kekuatan otot kaki agar tubuh kuat." },
+          { q: "Saat melompat lutut harus ....", options: ["A. sedikit ditekuk", "B. diluruskan", "C. kaku"], answer: 0, explanation: "Lutut sedikit ditekuk saat mendarat melompat agar aman." },
+          { q: "Berguling dilakukan di atas ....", options: ["A. matras", "B. pasir", "C. meja"], answer: 0, explanation: "Berguling dilakukan di atas matras yang empuk dan aman." },
+          { q: "Aktivitas senam irama adalah senam yang diiringi ....", options: ["A. gitar", "B. lagu atau musik", "C. gendang"], answer: 1, explanation: "Senam irama dilakukan mengikuti iringan lagu atau musik." },
+          { q: "Gerakan melempar bola di samping dilakukan dengan ....", visual: SVG_ASSETS.pjokLemparSatuTangan, options: ["A. satu tangan", "B. berlari", "C. berjongkok"], answer: 0, explanation: "Gambar menunjukkan melempar bola menggunakan satu tangan." },
+          { q: "Manfaat menangkap bola menggelinding adalah melatih ....", options: ["A. kekuatan tubuh", "B. kelenturan tubuh", "C. fokus dan teknik"], answer: 2, explanation: "Menangkap bola menggelinding melatih fokus mata dan teknik tangan." },
+          { q: "Yang merupakan gerakan melempar bola lurus ke depan adalah ....", options: [`<div>A. Melempar bola lurus ke depan ${SVG_ASSETS.pjokLemparSatuTangan}</div>`, `<div>B. Menendang bola ke gawang ${SVG_ASSETS.pjokTendangGawang}</div>`, `<div>C. Menggiring bola dengan kaki ${SVG_ASSETS.pjokGiringKaki}</div>`], answer: 0, explanation: "Gerakan melempar bola ke depan dengan satu tangan." },
+          { q: "Gerakan yang dilakukan murid laki-laki adalah ....", visual: SVG_ASSETS.pjokTangkapBola, options: ["A. menangkap bola", "B. melempar bola", "C. menendang bola"], answer: 0, explanation: "Gambar menunjukkan gerakan menangkap bola." },
+          { q: "Arah pandangan saat menangkap bola melambung adalah ....", options: ["A. ke arah kaki", "B. ke bola yang melayang", "C. ke mata teman"], answer: 1, explanation: "Pandangan fokus ke arah bola yang melayang agar mudah ditangkap." },
+          { q: "Gerakan menendang bola ke gawang adalah ....", options: [`<div>A. Menendang bola ke arah gawang ${SVG_ASSETS.pjokTendangGawang}</div>`, `<div>B. Melempar bola ke atas ${SVG_ASSETS.pjokLemparSatuTangan}</div>`, `<div>C. Menangkap bola ${SVG_ASSETS.pjokTangkapBola}</div>`], answer: 0, explanation: "Menendang bola mengarah ke gawang." },
+          { q: "Saat menendang bola ke gawang, arah pandangan harus ke ....", options: ["A. belakang", "B. gawang", "C. atas"], answer: 1, explanation: "Pandangan mengarah ke sasaran gawang." },
+          { q: "Gerakan di samping adalah menggiring bola dengan ....", visual: SVG_ASSETS.pjokGiringKaki, options: ["A. tangan", "B. kaki", "C. lutut"], answer: 1, explanation: "Menggiring bola di lantai dilakukan menggunakan kaki." },
+          { q: "Permainan di samping dinamakan permainan ....", visual: SVG_ASSETS.pjokRobohMenara, options: ["A. merobohkan menara", "B. basket", "C. voli"], answer: 0, explanation: "Permainan merobohkan susunan menara kaleng/balok." },
+          { q: "Permainan merobohkan menara dilakukan dengan cara ....", options: ["A. melempar bola ke teman", "B. melempar bola ke kaleng", "C. melempar bola ke guru"], answer: 1, explanation: "Bola dilempar ke arah susunan kaleng/menara, bukan ke orang." }
+        ]
+      },
+      {
+        id: 'pancasila',
+        title: 'Pendidikan Pancasila',
+        schedule: 'Selasa, 1 Desember 2026',
+        time: '08.00 - 09.30 WITA',
+        icon: '🇮🇩',
+        color: 'from-red-400 to-rose-500',
+        border: 'border-red-300',
+        durationMinutes: 90,
+        questions: [
+          { q: "Yang pertama kali kita sebutkan saat berkenalan adalah ....", options: ["A. nama", "B. alamat", "C. umur"], answer: 0, explanation: "Saat berkenalan, kita menyebutkan nama terlebih dahulu." },
+          { q: "Lulu memakai rok dan jilbab. Jenis kelamin Lulu adalah ....", visual: `<div class="text-5xl text-center">🧕</div>`, options: ["A. laki-laki", "B. perempuan", "C. dewasa"], answer: 1, explanation: "Lulu adalah anak perempuan." },
+          { q: "Salah satu ciri fisik laki-laki dewasa adalah ....", options: ["A. berkumis", "B. berambut panjang", "C. berkulit putih"], answer: 0, explanation: "Berkumis/berjanggut adalah salah satu ciri fisik laki-laki dewasa." },
+          { q: "Salah satu aktivitas menjaga kebersihan badan adalah ....", options: ["A. tidur", "B. mandi", "C. mencuci piring"], answer: 1, explanation: "Mandi secara teratur menjaga kebersihan dan kesehatan badan." },
+          { q: "Yang menunjukkan sikap baik adalah ....", options: ["A. 🤝 Berbagi dan menolong teman", "B. 😤 Mengejek teman", "C. 👊 Merebut mainan teman"], answer: 0, explanation: "Berbagi dan menolong teman merupakan sikap baik." },
+          { q: "Anggota tubuh yang digunakan untuk melihat adalah ....", options: ["A. telinga", "B. hidung", "C. mata"], answer: 2, explanation: "Mata digunakan untuk melihat." },
+          { q: "Anggota tubuh di samping digunakan untuk ....", visual: `<div class="text-6xl text-center">👂</div>`, options: ["A. mendengar", "B. melihat", "C. mengecap"], answer: 0, explanation: "Telinga digunakan untuk mendengar suara." },
+          { q: "Jika ada teman yang berbeda suku, maka kita harus ....", options: ["A. menjauhi", "B. meninggalkan", "C. tetap berteman"], answer: 2, explanation: "Kita harus tetap berteman dan rukun meski berbeda suku." },
+          { q: "Saat bermain bersama teman kita harus ....", options: ["A. mengikuti aturan", "B. curang", "C. berkuasa"], answer: 0, explanation: "Mengikuti aturan membuat permainan tertib dan menyenangkan." },
+          { q: "Jika ada teman yang terjatuh saat bermain, kita harus ....", options: ["A. mengejek", "B. menertawakan", "C. membantu"], answer: 2, explanation: "Membantu teman yang terjatuh adalah sikap peduli." },
+          { q: "Tempat bermain yang aman adalah ....", options: ["A. halaman rumah", "B. pasar", "C. sungai"], answer: 0, explanation: "Halaman rumah lebih aman dibanding jalan raya, pasar, atau sungai." },
+          { q: "Permainan tradisional lompat menggunakan tali karet disebut ....", options: ["A. lompat tali", "B. engklek", "C. egrang"], answer: 0, explanation: "Permainan melompati tali disebut lompat tali." },
+          { q: "Harus bergerak cepat adalah salah satu aturan dalam permainan ....", options: ["A. 🏃‍♂️ Petak umpet / kejar-kejaran", "B. 🧩 Menyusun puzzle", "C. 🎨 Mewarnai gambar"], answer: 0, explanation: "Permainan kejar-kejaran/petak umpet melatih bergerak cepat." },
+          { q: "Permainan congklak boleh dimainkan oleh ....", visual: `<div class="text-5xl text-center">🎲👧👦</div>`, options: ["A. perempuan saja", "B. laki-laki saja", "C. perempuan dan laki-laki"], answer: 2, explanation: "Congklak boleh dimainkan oleh anak perempuan maupun laki-laki." },
+          { q: "Aturan di rumah dibuat atas persetujuan ....", options: ["A. ayah", "B. orang tua", "C. guru"], answer: 1, explanation: "Aturan di rumah disepakati bersama anggota keluarga/orang tua." },
+          { q: "Setelah makan kita sebaiknya ....", options: ["A. bermain", "B. mandi", "C. mencuci piring"], answer: 2, explanation: "Setelah makan kita merapikan dan mencuci piring/peralatan makan." },
+          { q: "Rumah yang rapi menunjukkan sikap ....", options: ["A. pelit", "B. peduli", "C. malas"], answer: 1, explanation: "Menjaga rumah tetap rapi menunjukkan sikap peduli kebersihan." },
+          { q: "Sebelum makan kita harus ....", options: ["A. 🧼 Mencuci tangan dengan sabun", "B. 🏃 Langsung berlari", "C. 😴 Tidur siang"], answer: 0, explanation: "Mencuci tangan sebelum makan menjaga tangan bebas kuman." },
+          { q: "Yesa ingin pergi bermain ke rumah teman. Maka Yesa harus ....", options: ["A. langsung pergi", "B. meminta izin", "C. bersembunyi"], answer: 1, explanation: "Meminta izin kepada orang tua sebelum pergi adalah aturan yang baik." },
+          { q: "Setelah bermain, mainan harus ....", options: ["A. dirapikan", "B. dibuang", "C. ditinggalkan"], answer: 0, explanation: "Setelah bermain, mainan dirapikan kembali ke tempatnya." },
+          { q: "Jika ada anggota keluarga sedang tidur, kita ....", options: ["A. menyalakan TV nyaring", "B. berbicara pelan", "C. berteriak"], answer: 1, explanation: "Berbicara pelan agar tidak mengganggu anggota keluarga yang tidur." },
+          { q: "Ibu sedang mencuci piring, Raka sebaiknya ....", options: ["A. pura-pura tidur", "B. memanggil ayah", "C. membantu"], answer: 2, explanation: "Membantu ibu di rumah adalah perbuatan terpuji." },
+          { q: "Jika adik menghamburkan mainan, maka kakak harus ....", options: ["A. mengajak merapikan lagi", "B. memarahi", "C. membiarkan"], answer: 0, explanation: "Kakak yang baik mengajak adik merapikan mainan bersama." },
+          { q: "Yang merupakan sikap patuh aturan di rumah adalah ....", options: ["A. bergadang", "B. bangun pagi", "C. berkelahi"], answer: 1, explanation: "Bangun pagi tepat waktu adalah kebiasaan patuh aturan." },
+          { q: "Tika melihat sampah di teras. Tika sebaiknya ....", options: ["A. membuang ke bak sampah", "B. membiarkan", "C. mengabaikannya"], answer: 0, explanation: "Sampah dibuang ke tempat sampah agar lingkungan bersih." },
+          { q: "Menyiram tanaman termasuk sikap ....", options: ["A. tercela", "B. peduli", "C. ramah"], answer: 1, explanation: "Menyiram tanaman menunjukkan sikap peduli lingkungan." },
+          { q: "Lingkungan yang kotor dapat menimbulkan ....", options: ["A. keindahan", "B. kenyamanan", "C. penyakit"], answer: 2, explanation: "Lingkungan kotor menjadi sarang kuman dan penyakit." },
+          { q: "Anak yang tidak patuh aturan akan ....", options: ["A. ditegur", "B. dipuji", "C. diberi hadiah"], answer: 0, explanation: "Melanggar aturan akan mendapat teguran agar memperbaiki diri." },
+          { q: "Kita harus mematuhi aturan dengan ....", options: ["A. marah-marah", "B. terpaksa", "C. sungguh-sungguh"], answer: 2, explanation: "Aturan dipatuhi dengan sungguh-sungguh dan ikhlas." },
+          { q: "Mematuhi aturan membuat rumah terasa ....", options: ["A. nyaman", "B. kacau", "C. ribut"], answer: 0, explanation: "Rumah yang tertib dan patuh aturan terasa nyaman." }
+        ]
+      },
+      {
+        id: 'indo',
+        title: 'Bahasa Indonesia',
+        schedule: 'Rabu, 2 Desember 2026',
+        time: '08.00 - 09.30 WITA',
+        icon: '📚',
+        color: 'from-sky-400 to-blue-500',
+        border: 'border-sky-300',
+        durationMinutes: 90,
+        questions: [
+          { q: "Suara hujan \"tik-tik\" termasuk contoh ....", options: ["A. bunyi alam", "B. bunyi buatan", "C. bunyi musik"], answer: 0, explanation: "Suara hujan adalah bunyi alam karena berasal dari alam." },
+          { q: "Pintu yang diketuk berbunyi ....", options: ["A. ssshhhh", "B. jreng-jreng", "C. tok tok tok"], answer: 2, explanation: "Ketukan pintu berbunyi 'tok tok tok'." },
+          { q: "Penulisan huruf kecil dari <strong>\"B\"</strong> adalah ....", options: ["A. b", "B. d", "C. p"], answer: 0, explanation: "Huruf kecil dari B adalah b." },
+          { q: "Penulisan huruf <strong>\"h\"</strong> besar adalah ....", options: ["A. H", "B. N", "C. M"], answer: 0, explanation: "Huruf kapital/besar dari h adalah H." },
+          { q: "Kita mendengar menggunakan ....", options: ["A. 👂 Telinga", "B. 👁️ Mata", "C. 👃 Hidung"], answer: 0, explanation: "Kita mendengar bunyi menggunakan telinga." },
+          { q: "Huruf pertama dari kata <strong>\"baju\"</strong> adalah ....", options: ["A. p", "B. d", "C. b"], answer: 2, explanation: "Kata 'baju' diawali huruf b." },
+          { q: "Penulisan suku kata <strong>\"belajar\"</strong> yang benar adalah ....", options: ["A. be-la-jar", "B. bela-jar", "C. bel-ajar"], answer: 0, explanation: "Suku kata dari 'belajar' adalah be-la-jar." },
+          { q: "Suku kata pertama untuk melengkapi nama benda ini (<strong>... - ku</strong>) adalah ....", visual: `<div class="text-6xl text-center">📘</div>`, options: ["A. be", "B. bu", "C. bi"], answer: 1, explanation: "Bu + ku menjadi 'buku'." },
+          { q: "Benda atau hewan yang diawali suku kata <strong>\"be\"</strong> adalah ....", options: ["A. 🦆 Bebek", "B. ⚽ Bola", "C. 📘 Buku"], answer: 0, explanation: "'Bebek' diawali suku kata be-." },
+          { q: "Tempat bermain yang aman adalah ....", options: ["A. pasar", "B. halaman rumah", "C. hutan"], answer: 1, explanation: "Halaman rumah adalah tempat bermain yang aman." },
+          { q: "Jika ingin meminjam mainan teman kita harus ....", options: ["A. memaksa", "B. meminta izin", "C. merebut"], answer: 1, explanation: "Meminta izin terlebih dahulu sebelum meminjam barang teman." },
+          { q: "Shhh... \"Jangan ribut...\" Tanda baca yang tepat untuk kalimat ini adalah ....", options: ["A. !", "B. .", "C. ?"], answer: 0, explanation: "Tanda seru (!) dipakai untuk kalimat perintah atau larangan." },
+          { q: "Suku kata pertama dari <strong>\"cicak\"</strong> adalah ....", options: ["A. ca", "B. ci", "C. cu"], answer: 1, explanation: "'Cicak' diawali suku kata ci-." },
+          { q: "Penulisan suku kata <strong>\"cerita\"</strong> yang benar adalah ....", options: ["A. ce-rita", "B. ceri-ta", "C. ce-ri-ta"], answer: 2, explanation: "Suku kata dari 'cerita' adalah ce-ri-ta." },
+          { q: "Suku kata yang tepat untuk melengkapi kata di samping (<strong>... - dung</strong>) adalah ....", visual: `<div class="text-6xl text-center">👃</div>`, options: ["A. ha", "B. hu", "C. hi"], answer: 2, explanation: "Hi + dung menjadi 'hidung'." },
+          { q: "Kuman dapat membuat tubuh kita ....", options: ["A. sehat", "B. bersih", "C. sakit"], answer: 2, explanation: "Kuman dapat menyebabkan tubuh menjadi sakit." },
+          { q: "Mandi sebaiknya dilakukan sebanyak .... sehari.", options: ["A. 1 kali", "B. 2 kali", "C. 3 kali"], answer: 1, explanation: "Mandi bersih sebaiknya dilakukan 2 kali sehari (pagi dan sore)." },
+          { q: "Kita mencuci tangan agar ....", options: ["A. membunuh kuman", "B. membuang air", "C. bermain air"], answer: 0, explanation: "Mencuci tangan dengan sabun membersihkan dan menghilangkan kuman." },
+          { q: "Nama hewan di samping diawali huruf ....", visual: `<div class="text-6xl text-center">🦒</div>`, options: ["A. j", "B. k", "C. h"], answer: 0, explanation: "Gambar jerapah diawali huruf j." },
+          { q: "Penulisan suku kata <strong>\"kelapa\"</strong> yang benar adalah ....", options: ["A. ke-la-pa", "B. ke-lapa", "C. ke-pa-la"], answer: 0, explanation: "Suku kata 'kelapa' adalah ke-la-pa." },
+          { q: "Nama hewan yang diawali suku kata <strong>\"ku\"</strong> adalah ....", options: ["A. 🐎 Kuda", "B. 🐘 Gajah", "C. 🐅 Harimau"], answer: 0, explanation: "'Kuda' diawali suku kata ku-." },
+          { q: "Gerakan berjalan dilakukan dengan menggunakan ....", options: ["A. tangan", "B. kaki", "C. lutut"], answer: 1, explanation: "Berjalan menggunakan kaki." },
+          { q: "Hewan yang bergerak dengan cara terbang adalah ....", options: ["A. 🦋 Kupu-kupu", "B. 🐟 Ikan", "C. 🐇 Kelinci"], answer: 0, explanation: "Kupu-kupu bergerak dengan terbang menggunakan sayap." },
+          { q: "Suku kata pertama dari kata gambar ini adalah ....", visual: `<div class="text-6xl text-center">👅</div>`, options: ["A. li", "B. lu", "C. le"], answer: 0, explanation: "Gambar lidah diawali suku kata li-." },
+          { q: "Benda yang diawali huruf <strong>\"l\"</strong> adalah ....", options: ["A. 💡 Lampu", "B. 🪑 Kursi", "C. ✏️ Pensil"], answer: 0, explanation: "'Lampu' diawali huruf l." },
+          { q: "Benda yang memiliki awalan <strong>\"lo\"</strong> adalah ....", options: ["A. loyang", "B. lemari", "C. laci"], answer: 0, explanation: "'Loyang' berawalan lo-." },
+          { q: "Nama hewan yang diawali suku kata <strong>\"le\"</strong> adalah ....", options: ["A. 🐟 Ikan Lele", "B. 🐓 Ayam", "C. 🐐 Kambing"], answer: 0, explanation: "'Lele' diawali suku kata le-." },
+          { q: "Penulisan suku kata dari kata <strong>\"lipat\"</strong> yang benar adalah ....", options: ["A. li-pa-t", "B. lip-at", "C. li-pat"], answer: 2, explanation: "Suku kata dari 'lipat' adalah li-pat." },
+          { q: "Suku kata awalan dari benda di samping (<strong>... - bu</strong>) adalah ....", visual: `<div class="text-6xl text-center">🎃</div>`, options: ["A. la", "B. lu", "C. lo"], answer: 0, explanation: "La + bu menjadi 'labu'." },
+          { q: "Susunan huruf yang benar dari <strong>a - l - r - i</strong> adalah ....", options: ["A. lari", "B. lira", "C. rali"], answer: 0, explanation: "Susunan huruf a-l-r-i membentuk kata 'lari'." }
+        ]
+      },
+      {
+        id: 'senirupa',
+        title: 'Seni Rupa',
+        schedule: 'Senin, 30 November 2026',
+        time: '10.00 - 11.30 WITA',
+        icon: '🎨',
+        color: 'from-purple-400 to-indigo-500',
+        border: 'border-purple-300',
+        durationMinutes: 90,
+        questions: [
+          { q: "Alat tulis untuk menulis adalah ....", options: ["A. pensil", "B. krayon", "C. spidol"], answer: 0, explanation: "Pensil digunakan untuk menulis." },
+          { q: "Cara memegang pensil yang benar adalah ....", options: [`<div>A. Dijepit ibu jari, telunjuk, dan jari tengah ${SVG_ASSETS.pensilBenar}</div>`, `<div>B. Digenggam penuh dengan kepalan tangan ${SVG_ASSETS.pensilSalah1}</div>`, `<div>C. Dipegang di bagian paling ujung atas ${SVG_ASSETS.pensilSalah2}</div>`], answer: 0, explanation: "Memegang pensil dengan tiga jari membuat tulisan rapi dan tangan tidak cepat lelah." },
+          { q: "Posisi duduk saat menulis yang tepat adalah ....", options: ["A. miring", "B. membungkuk", "C. tegak"], answer: 2, explanation: "Duduk tegak menjaga kesehatan tulang punggung dan mata." },
+          { q: "Yang merupakan garis bergelombang adalah ....", options: [`<div>A. Garis bergelombang ${SVG_ASSETS.garisGelombang}</div>`, `<div>B. Garis lurus mendatar ${SVG_ASSETS.garisLurus}</div>`, `<div>C. Garis zigzag tajam ${SVG_ASSETS.garisZigzag}</div>`], answer: 0, explanation: "Garis bergelombang naik turun seperti ombak." },
+          { q: "Nama bentuk di samping adalah ....", visual: SVG_ASSETS.bentukSegitiga, options: ["A. persegi panjang", "B. segitiga", "C. lingkaran"], answer: 1, explanation: "Bangun datar tiga sisi tersebut adalah segitiga." },
+          { q: "Bentuk atap rumah di samping adalah ....", visual: SVG_ASSETS.rumahAtapSegitiga, options: ["A. lingkaran", "B. segiempat", "C. segitiga"], answer: 2, explanation: "Atap rumah pada gambar berbentuk segitiga." },
+          { q: "Benda berikut ini yang berbentuk lingkaran adalah ....", options: ["A. ⚽ Bola / Roda", "B. 📘 Buku tulis", "C. 📐 Penggaris segitiga"], answer: 0, explanation: "Roda atau bola bundar berbentuk lingkaran." },
+          { q: "Karya seni kolase dilakukan dengan cara ....", options: ["A. menempel", "B. menjahit", "C. melukis"], answer: 0, explanation: "Kolase dibuat dengan cara menempelkan potongan bahan pada permukaan." },
+          { q: "Alat yang digunakan untuk mewarnai adalah ....", options: ["A. 🖍️ Krayon / Pensil warna", "B. ✂️ Gunting", "C. 📏 Penggaris"], answer: 0, explanation: "Krayon dan pensil warna digunakan untuk mewarnai." },
+          { q: "Benda di samping digunakan untuk ....", visual: SVG_ASSETS.gambarGunting, options: ["A. menggunting", "B. merekatkan", "C. meraut"], answer: 0, explanation: "Gunting digunakan untuk memotong/menggunting kertas atau bahan." },
+          { q: "Lem yang aman digunakan untuk karya seni rupa dasar adalah ....", options: ["A. lem stik", "B. lem fox", "C. lem PU"], answer: 0, explanation: "Lem stik praktis dan aman digunakan anak-anak." },
+          { q: "Bahan yang bisa direkatkan dengan lem stik adalah ....", options: ["A. tanah", "B. batu", "C. kertas"], answer: 2, explanation: "Lem stik cocok untuk merekatkan kertas." },
+          { q: "Supaya aman saat diserahkan sebaiknya gunting dalam keadaan ....", options: ["A. tertutup", "B. terbuka", "C. tajam ke atas"], answer: 0, explanation: "Menyerahkan gunting dalam keadaan tertutup agar tidak melukai tangan." },
+          { q: "Berikut yang termasuk bentuk geometri adalah ....", options: ["A. persegi", "B. daun", "C. binatang"], answer: 0, explanation: "Persegi termasuk bentuk geometri." },
+          { q: "Pewarna yang terbuat dari lilin dan minyak adalah ....", options: ["A. oil pastel", "B. krayon", "C. pensil warna"], answer: 0, explanation: "Oil pastel dibuat dari campuran pigmen, lilin, dan minyak." },
+          { q: "Hal-hal yang membentuk karya seni rupa adalah ....", options: ["A. bahan", "B. unsur", "C. prinsip"], answer: 1, explanation: "Titik, garis, bidang, warna, dan tekstur adalah unsur seni rupa." },
+          { q: "Garis terdiri dari deretan ....", options: ["A. bidang", "B. bentuk", "C. titik"], answer: 2, explanation: "Garis terbentuk dari titik-titik yang berderet memanjang." },
+          { q: "Yang merupakan garis lengkung adalah ....", options: [`<div>A. Garis melengkung ${SVG_ASSETS.garisLengkung}</div>`, `<div>B. Garis lurus ${SVG_ASSETS.garisLurus}</div>`, `<div>C. Garis zigzag ${SVG_ASSETS.garisZigzag}</div>`], answer: 0, explanation: "Garis lengkung membentuk lengkungan." },
+          { q: "Garis di bawah ini disebut garis ....", visual: SVG_ASSETS.garisZigzag, options: ["A. kombinasi", "B. bergelombang", "C. zigzag"], answer: 2, explanation: "Garis patah-patah naik turun tajam disebut garis zigzag." },
+          { q: "Yang termasuk warna primer adalah ....", visual: `<div class="flex justify-center gap-2 text-2xl">🔴 🟡 🔵</div>`, options: ["A. merah", "B. hijau", "C. abu-abu"], answer: 0, explanation: "Warna primer (pokok) adalah merah, kuning, dan biru." },
+          { q: "Warna kuning termasuk jenis warna ....", options: ["A. primer", "B. sekunder", "C. tersier"], answer: 0, explanation: "Kuning adalah salah satu warna primer." },
+          { q: "Pencampuran warna merah dengan biru menghasilkan warna ....", options: ["A. jingga", "B. ungu", "C. merah muda"], answer: 1, explanation: "Merah dicampur biru menghasilkan warna ungu." },
+          { q: "Jingga adalah hasil campuran dari warna ....", options: ["A. merah - kuning", "B. biru - kuning", "C. coklat - kuning"], answer: 0, explanation: "Merah dicampur kuning menghasilkan warna jingga/oranye." },
+          { q: "Rambu yang berbentuk segitiga adalah ....", options: [`<div>A. Rambu peringatan tanda seru ${SVG_ASSETS.rambuSegitiga}</div>`, `<div>B. Rambu dilarang masuk bulat ${SVG_ASSETS.rambuBulat}</div>`, `<div>C. Rambu STOP segi delapan ${SVG_ASSETS.rambuSegiDelapan}</div>`], answer: 0, explanation: "Rambu peringatan berbentuk segitiga." },
+          { q: "Bentuk benda ini termasuk bentuk ....", visual: SVG_ASSETS.bentukLingkaran, options: ["A. abstrak", "B. geometris", "C. organik"], answer: 1, explanation: "Lingkaran termasuk bentuk geometris." },
+          { q: "Kualitas dari permukaan segala jenis bahan seni rupa disebut ....", options: ["A. tekstur", "B. gradasi", "C. bidang"], answer: 0, explanation: "Tekstur adalah nilai raba/kualitas permukaan suatu benda." },
+          { q: "Benda yang mempunyai tekstur lunak adalah ....", options: ["A. 🧸 Boneka / Kapas", "B. 🪨 Batu kali", "C. 🧱 Batu bata"], answer: 0, explanation: "Boneka kain atau kapas terasa lunak saat disentuh." },
+          { q: "Bagian rumah Lusi yang berbentuk persegi panjang adalah ....", visual: SVG_ASSETS.rumahLusi, options: ["A. pintu dan cerobong asap", "B. atap dan jendela", "C. pintu dan jendela"], answer: 0, explanation: "Pintu dan cerobong asap pada gambar berbentuk persegi panjang." },
+          { q: "Salah satu penilaian karya seni rupa adalah penilaian estetis. Estetis artinya ....", options: ["A. ukuran karyanya", "B. keindahan karyanya", "C. jumlah karyanya"], answer: 1, explanation: "Estetis berkaitan dengan keindahan suatu karya." },
+          { q: "Mengamati karya seni bertujuan untuk memahami ....", options: ["A. bahan karya", "B. karya seni", "C. seniman"], answer: 1, explanation: "Mengamati karya seni membantu kita memahami pesan dan keindahan karya seni tersebut." }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. STATE APLIKASI KELAS 1 & PENYIMPANAN LOKAL
+       ========================================================================= */
+    let currentUser = "";
+    let selectedAvatarId = "kucing";
+    let examResults = {};
+    let activeSubject = null;
+    let currentQuestionIndex = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let secondsRemaining = 90 * 60;
+
+    function getSelectedAvatarObj() {
+      return AVATARS.find((a) => a.id === selectedAvatarId) || AVATARS[0];
+    }
+
+    function renderAvatarSelector() {
+      const container = document.getElementById("avatarSelector");
+      if (!container) return;
+      container.innerHTML = "";
+      AVATARS.forEach((av) => {
+        const isSelected = av.id === selectedAvatarId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => {
+          selectedAvatarId = av.id;
+          playPopSound();
+          renderAvatarSelector();
+        };
+        btn.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 transition cursor-pointer ${
+          isSelected
+            ? "bg-amber-100 border-amber-400 ring-2 ring-amber-200 scale-105 shadow-sm"
+            : "bg-slate-50 hover:bg-amber-50/60 border-slate-200"
+        }`;
+        btn.innerHTML = `
+          <span class="text-2xl sm:text-3xl">${av.icon}</span>
+          <span class="text-xs font-extrabold text-slate-700 leading-tight">${av.label}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function cycleAvatar() {
+      const idx = AVATARS.findIndex((a) => a.id === selectedAvatarId);
+      selectedAvatarId = AVATARS[(idx + 1) % AVATARS.length].id;
+      document.getElementById("dashAvatarIcon").textContent = getSelectedAvatarObj().icon;
+      playPopSound();
+      saveState();
+    }
+
+    function loadSavedState() {
+      try {
+        const savedSound = localStorage.getItem("sdi1028_kelas1_sound");
+        if (savedSound === "0") soundEnabled = false;
+      } catch (e) {}
+      updateSoundButtons();
+      renderAvatarSelector();
+
+      try {
+        const savedUser = localStorage.getItem("sdi1028_kelas1_user");
+        const savedAvatar = localStorage.getItem("sdi1028_kelas1_avatar");
+        const savedResults = localStorage.getItem("sdi1028_kelas1_results");
+        if (savedAvatar) selectedAvatarId = savedAvatar;
+        if (savedUser) {
+          currentUser = savedUser;
+          if (savedResults) {
+            const parsed = JSON.parse(savedResults);
+            // Hanya pertahankan hasil untuk 7 mapel Kelas 1
+            const validIds = new Set(SUBJECTS_DATA.map((s) => s.id));
+            examResults = {};
+            Object.keys(parsed).forEach((key) => {
+              if (validIds.has(key)) examResults[key] = parsed[key];
+            });
+          }
+          showDashboard();
+        }
+      } catch (e) {
+        console.warn("Storage tidak tersedia:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("sdi1028_kelas1_user", currentUser);
+        localStorage.setItem("sdi1028_kelas1_avatar", selectedAvatarId);
+        localStorage.setItem("sdi1028_kelas1_results", JSON.stringify(examResults));
+      } catch (e) {
+        console.warn("Gagal menyimpan state:", e);
+      }
+    }
+
+    /* =========================================================================
+       5. MODAL DIALOG KUSTOM & KONFETI
+       ========================================================================= */
+    function showCustomModal({ icon = "🐝", title = "Pesan", message = "", buttons = [] }) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalIcon").textContent = icon;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").innerHTML = message;
+
+      const btnContainer = document.getElementById("modalButtons");
+      btnContainer.innerHTML = "";
+
+      buttons.forEach((btn) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = btn.label;
+        b.className = btn.className || "px-5 py-3 rounded-2xl bg-amber-500 text-white font-extrabold text-base cursor-pointer";
+        b.onclick = () => {
+          closeCustomModal();
+          if (btn.onClick) btn.onClick();
+        };
+        btnContainer.appendChild(b);
+      });
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCustomModal() {
+      const modal = document.getElementById("customModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById("confettiContainer");
+      container.innerHTML = "";
+      const colors = ["#f59e0b", "#ec4899", "#0ea5e9", "#10b981", "#8b5cf6"];
+      const shapes = ["⭐", "🎈", "🌟", "●", "▲"];
+
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece font-black select-none";
+        el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.fontSize = `${14 + Math.random() * 16}px`;
+        el.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        el.style.animationDelay = `${Math.random() * 0.5}s`;
+        container.appendChild(el);
+      }
+      setTimeout(() => {
+        container.innerHTML = "";
+      }, 4500);
+    }
+
+    /* =========================================================================
+       6. LOGIKA MASUK & VALIDASI PASSWORD TERSEMBUNYI
+       ========================================================================= */
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("studentName").value.trim();
+      const passInput = document.getElementById("examPassword").value.trim().replace(/\s+/g, " ");
+      const errorBox = document.getElementById("loginError");
+      const errorText = document.getElementById("loginErrorText");
+
+      if (!nameInput) {
+        playTone(300, 0.16, "sawtooth", 0);
+        errorText.textContent = "Ayo ketik dulu Nama Lengkap kamu ya!";
+        errorBox.classList.remove("hidden");
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      if (nameInput.length < 2) {
+        playTone(300, 0.16, "sawtooth", 0);
+        errorText.textContent = "Nama lengkap minimal 2 huruf ya, Teman!";
+        errorBox.classList.remove("hidden");
+        document.getElementById("studentName").focus();
+        return;
+      }
+
+      if (passInput.toUpperCase() !== "SDI 1028") {
+        playTone(280, 0.18, "sawtooth", 0);
+        errorText.textContent = "Password belum tepat nih. Coba tanya Bapak/Ibu Guru ya!";
+        errorBox.classList.remove("hidden");
+        document.getElementById("examPassword").focus();
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      currentUser = nameInput;
+      saveState();
+      playMascotCheer();
+      showDashboard();
+    });
+
+    function confirmLogout() {
+      showCustomModal({
+        icon: "🚪",
+        title: "Keluar dari Ruang Belajar?",
+        message: "Yakin mau keluar? Nilai mata pelajaran yang sudah selesai tetap tersimpan aman.",
+        buttons: [
+          {
+            label: "Batal",
+            className: "px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer"
+          },
+          {
+            label: "Ya, Keluar",
+            className: "px-5 py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold cursor-pointer",
+            onClick: () => {
+              stopTimer();
+              localStorage.removeItem("sdi1028_kelas1_user");
+              currentUser = "";
+              document.getElementById("studentName").value = "";
+              document.getElementById("examPassword").value = "";
+              switchView("loginView");
+            }
+          }
+        ]
+      });
+    }
+
+    /* =========================================================================
+       7. NAVIGASI VIEW & DASHBOARD 7 MAPEL KELAS 1
+       ========================================================================= */
+    function switchView(viewId) {
+      ["loginView", "dashboardView", "examView", "resultView"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showDashboard() {
+      stopTimer();
+      document.getElementById("dashAvatarIcon").textContent = getSelectedAvatarObj().icon;
+      document.getElementById("dashStudentName").textContent = currentUser;
+      document.getElementById("welcomeName").textContent = currentUser;
+      renderDashboardCards();
+      switchView("dashboardView");
+    }
+
+    function renderDashboardCards() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = "";
+
+      let completed = 0;
+      let totalScore = 0;
+
+      SUBJECTS_DATA.forEach((subj) => {
+        const res = examResults[subj.id];
+        if (res) {
+          completed++;
+          totalScore += res.score;
+        }
+
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-[2rem] shadow-md hover:shadow-xl transition-all duration-200 border-4 ${subj.border} overflow-hidden flex flex-col justify-between`;
+
+        const statusHtml = res
+          ? `<div class="flex items-center justify-between bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-3.5 py-2">
+               <span class="text-xs sm:text-sm font-extrabold text-emerald-700 flex items-center gap-1">🌟 Sudah Selesai</span>
+               <span class="text-base sm:text-lg font-black text-emerald-700">Nilai: ${res.score}</span>
+             </div>`
+          : `<div class="flex items-center justify-between bg-amber-50/70 border-2 border-amber-100 rounded-2xl px-3.5 py-2">
+               <span class="text-xs sm:text-sm font-bold text-amber-800">🎈 Siap Dikerjakan</span>
+               <span class="text-xs font-extrabold text-amber-700">${subj.questions.length} Soal</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="bg-gradient-to-r ${subj.color} p-5 text-white flex items-center justify-between">
+              <div>
+                <span class="inline-block px-3 py-0.5 rounded-full bg-white/25 text-xs font-extrabold mb-1.5">
+                  Kelas I (Satu) • ${subj.questions.length} Soal
+                </span>
+                <h4 class="text-lg sm:text-xl font-bold leading-snug">${subj.title}</h4>
+              </div>
+              <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner shrink-0">
+                ${subj.icon}
+              </div>
+            </div>
+
+            <div class="p-5 space-y-3">
+              <div class="text-xs sm:text-sm text-slate-600 space-y-1.5 font-bold">
+                <p class="flex items-center gap-2"><span>📅</span> <span>${subj.schedule}</span></p>
+                <p class="flex items-center gap-2"><span>⏰</span> <span>${subj.time} (${subj.durationMinutes} Menit)</span></p>
+              </div>
+              ${statusHtml}
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-1 flex gap-2.5">
+            <button
+              type="button"
+              onclick="startExam('${subj.id}')"
+              class="flex-1 py-3 px-4 rounded-2xl ${res ? 'bg-amber-400 hover:bg-amber-500 text-amber-950 btn-3d btn-3d-amber' : 'bg-emerald-500 hover:bg-emerald-600 text-white btn-3d btn-3d-emerald'} font-extrabold text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>${res ? '🔄 Kerjakan Ulang' : '✏️ Mulai Ujian'}</span>
+            </button>
+            ${res ? `
+              <button
+                type="button"
+                onclick="viewSavedResult('${subj.id}')"
+                class="py-3 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-sm transition cursor-pointer"
+                title="Lihat Pembahasan & Kunci Jawaban"
+              >
+                📖
+              </button>
+            ` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("completedCount").textContent = `${completed} / ${SUBJECTS_DATA.length}`;
+      document.getElementById("averageScore").textContent = completed > 0 ? Math.round(totalScore / completed) : "-";
+    }
+
+    /* =========================================================================
+       8. LOGIKA PENGERJAAN SOAL, PROGRES BAR & TIMER 90 MENIT
+       ========================================================================= */
+    function startExam(subjectId) {
+      const subj = SUBJECTS_DATA.find((s) => s.id === subjectId);
+      if (!subj) return;
+
+      activeSubject = subj;
+      currentQuestionIndex = 0;
+      userAnswers = new Array(subj.questions.length).fill(null);
+      secondsRemaining = subj.durationMinutes * 60;
+
+      document.getElementById("examSubjectTitle").textContent = `${subj.icon} ${subj.title}`;
+      document.getElementById("examAvatarIcon").textContent = getSelectedAvatarObj().icon;
+      document.getElementById("examStudentLabel").textContent = currentUser;
+
+      playPopSound();
+      renderQuestion();
+      renderNavGrid();
+      updateExamProgress();
+      startTimer();
+      switchView("examView");
+    }
+
+    function updateExamProgress() {
+      const total = activeSubject.questions.length;
+      const answered = userAnswers.filter((a) => a !== null).length;
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("examProgressBar").style.width = `${pct}%`;
+      document.getElementById("examProgressLabel").textContent = `${pct}% (${answered}/${total})`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          stopTimer();
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const timerEl = document.getElementById("examTimer");
+      const timerBox = document.getElementById("timerBox");
+      timerEl.textContent = formatted;
+
+      if (secondsRemaining <= 300) {
+        timerBox.classList.remove("bg-amber-100", "border-amber-300");
+        timerBox.classList.add("bg-rose-100", "border-rose-400", "animate-pulse");
+      } else {
+        timerBox.classList.add("bg-amber-100", "border-amber-300");
+        timerBox.classList.remove("bg-rose-100", "border-rose-400", "animate-pulse");
+      }
+    }
+
+    function renderQuestion() {
+      const total = activeSubject.questions.length;
+      const qObj = activeSubject.questions[currentQuestionIndex];
+      const selectedAns = userAnswers[currentQuestionIndex];
+
+      document.getElementById("questionBadge").textContent = `Soal No. ${currentQuestionIndex + 1} dari ${total}`;
+
+      const statusBadge = document.getElementById("answeredStatusBadge");
+      if (selectedAns !== null) {
+        statusBadge.textContent = "✅ Sudah dijawab";
+        statusBadge.className = "px-3.5 py-1 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold text-xs sm:text-sm";
+      } else {
+        statusBadge.textContent = "⏳ Belum dijawab";
+        statusBadge.className = "px-3.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm";
+      }
+
+      const contentArea = document.getElementById("questionContentArea");
+      contentArea.innerHTML = `
+        <div class="text-lg sm:text-2xl font-bold text-slate-800 leading-relaxed">
+          ${qObj.q}
+        </div>
+        ${qObj.visual ? `<div class="bg-amber-50/60 border-2 border-amber-200 rounded-2xl p-4 my-3">${qObj.visual}</div>` : ""}
+      `;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      qObj.options.forEach((optHtml, idx) => {
+        const isSelected = selectedAns === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectAnswer(idx);
+        btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center gap-4 cursor-pointer ${
+          isSelected
+            ? "bg-amber-50 border-amber-500 ring-4 ring-amber-100 shadow-md"
+            : "bg-white hover:bg-amber-50/40 border-slate-200 hover:border-amber-300"
+        }`;
+
+        btn.innerHTML = `
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg shrink-0 transition ${
+            isSelected ? "bg-amber-500 text-white scale-105" : "bg-slate-100 text-slate-700"
+          }">
+            ${isSelected ? "✓" : idx + 1}
+          </div>
+          <div class="flex-1 text-base sm:text-xl font-bold text-slate-800 leading-snug">
+            ${optHtml}
+          </div>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentQuestionIndex === 0;
+      if (currentQuestionIndex === total - 1) {
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("finishBottomBtn").classList.remove("hidden");
+      } else {
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("finishBottomBtn").classList.add("hidden");
+      }
+    }
+
+    function selectAnswer(optionIndex) {
+      userAnswers[currentQuestionIndex] = optionIndex;
+      playPopSound();
+      renderQuestion();
+      renderNavGrid();
+      updateExamProgress();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        playPopSound();
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < activeSubject.questions.length - 1) {
+        currentQuestionIndex++;
+        playPopSound();
+        renderQuestion();
+        renderNavGrid();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      currentQuestionIndex = index;
+      playPopSound();
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      activeSubject.questions.forEach((_, idx) => {
+        const isAnswered = userAnswers[idx] !== null;
+        if (isAnswered) answeredCount++;
+        const isCurrent = idx === currentQuestionIndex;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+
+        let styleClass = "bg-amber-50 text-slate-700 border-2 border-amber-200 hover:bg-amber-100";
+        if (isCurrent) {
+          styleClass = "bg-sky-500 text-white ring-2 ring-sky-300 font-black scale-105 shadow";
+        } else if (isAnswered) {
+          styleClass = "bg-emerald-500 text-white font-extrabold shadow-sm";
+        }
+
+        btn.className = `h-10 rounded-xl text-sm font-bold transition cursor-pointer ${styleClass}`;
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("navProgressText").textContent = `${answeredCount}/${activeSubject.questions.length} Terjawab`;
+    }
+
+    function confirmBackToDashboard() {
+      showCustomModal({
+        icon: "⬅️",
+        title: "Kembali ke Pilihan Mapel?",
+        message: "Jawaban pada ujian ini belum dikumpulkan. Yakin ingin kembali ke menu mata pelajaran?",
+        buttons: [
+          {
+            label: "Lanjut Mengerjakan",
+            className: "px-5 py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold cursor-pointer"
+          },
+          {
+            label: "Ya, Kembali",
+            className: "px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer",
+            onClick: () => showDashboard()
+          }
+        ]
+      });
+    }
+
+    function confirmFinishExam() {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      const msg =
+        unanswered > 0
+          ? `Masih ada <strong>${unanswered} soal</strong> yang belum kamu jawab. Apakah kamu yakin mau menyelesaikan ujian sekarang?`
+          : "Hebat! Semua soal sudah terjawab. Apakah kamu siap mengumpulkan jawaban dan melihat nilai?";
+
+      showCustomModal({
+        icon: unanswered > 0 ? "🤔" : "🎉",
+        title: "Kumpulkan Jawaban Ujian?",
+        message: msg,
+        buttons: [
+          {
+            label: "Cek Lagi",
+            className: "px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold cursor-pointer"
+          },
+          {
+            label: "Ya, Kumpulkan! ✅",
+            className: "px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold cursor-pointer",
+            onClick: () => finishExam(false)
+          }
+        ]
+      });
+    }
+
+    /* =========================================================================
+       9. PENILAIAN OTOMATIS, BINTANG APRESIASI & PEMBAHASAN
+       ========================================================================= */
+    function finishExam(isTimeUp = false) {
+      stopTimer();
+      const total = activeSubject.questions.length;
+      let correct = 0;
+
+      activeSubject.questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          correct++;
+        }
+      });
+
+      const score = Math.round((correct / total) * 100);
+      examResults[activeSubject.id] = {
+        score,
+        correct,
+        wrong: total - correct,
+        total,
+        userAnswers: [...userAnswers]
+      };
+      saveState();
+
+      renderResultView(activeSubject, examResults[activeSubject.id]);
+      switchView("resultView");
+      playCelebrationFanfare();
+      launchConfetti();
+
+      if (isTimeUp) {
+        showCustomModal({
+          icon: "⏰",
+          title: "Waktu Ujian Habis!",
+          message: "Waktu 90 menit sudah selesai. Jawabanmu otomatis tersimpan dan dinilai ya!",
+          buttons: [{ label: "Lihat Nilai", className: "px-5 py-3 rounded-2xl bg-amber-500 text-white font-extrabold cursor-pointer" }]
+        });
+      }
+    }
+
+    function viewSavedResult(subjectId) {
+      const subj = SUBJECTS_DATA.find((s) => s.id === subjectId);
+      const res = examResults[subjectId];
+      if (!subj || !res) return;
+      activeSubject = subj;
+      renderResultView(subj, res);
+      switchView("resultView");
+    }
+
+    function retryCurrentSubject() {
+      if (activeSubject) {
+        startExam(activeSubject.id);
+      }
+    }
+
+    function renderResultView(subj, res) {
+      document.getElementById("resultSubjectBadge").textContent = `${subj.icon} ${subj.title}`;
+      document.getElementById("resultStudentName").textContent = currentUser;
+      document.getElementById("resultScoreValue").textContent = res.score;
+      document.getElementById("resultCorrectCount").textContent = res.correct;
+      document.getElementById("resultWrongCount").textContent = res.wrong;
+
+      let medal = "🏆";
+      let predicate = "Luar Biasa! Bintang Kelas 1!";
+      let stars = "⭐⭐⭐⭐⭐";
+
+      if (res.score >= 90) {
+        medal = "🏆";
+        predicate = "Luar Biasa! Bintang Kelas 1!";
+        stars = "⭐⭐⭐⭐⭐";
+      } else if (res.score >= 75) {
+        medal = "🥇";
+        predicate = "Hebat Sekali! Terus Semangat!";
+        stars = "⭐⭐⭐⭐";
+      } else if (res.score >= 60) {
+        medal = "🥈";
+        predicate = "Bagus! Rajin Belajar Ya!";
+        stars = "⭐⭐⭐";
+      } else {
+        medal = "🎈";
+        predicate = "Tetap Semangat, Anak Hebat!";
+        stars = "⭐⭐";
+      }
+
+      document.getElementById("resultMedal").textContent = medal;
+      document.getElementById("resultPredicate").textContent = predicate;
+      document.getElementById("resultStars").textContent = stars;
+
+      document.getElementById("reviewSection").classList.add("hidden");
+      renderReviewList(subj, res.userAnswers);
+    }
+
+    function toggleReviewSection() {
+      const sec = document.getElementById("reviewSection");
+      sec.classList.toggle("hidden");
+      playPopSound();
+      if (!sec.classList.contains("hidden")) {
+        sec.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderReviewList(subj, savedAnswers) {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+
+      subj.questions.forEach((q, idx) => {
+        const uAns = savedAnswers[idx];
+        const isCorrect = uAns === q.answer;
+
+        const item = document.createElement("div");
+        item.className = `bg-white rounded-3xl p-5 sm:p-6 border-2 ${isCorrect ? "border-emerald-300" : "border-rose-300"} shadow-sm space-y-3`;
+
+        const userChoiceText = uAns !== null ? q.options[uAns] : "<span class='italic text-slate-400'>Belum dijawab</span>";
+        const correctChoiceText = q.options[q.answer];
+
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-black text-xs sm:text-sm">Soal No. ${idx + 1}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-black ${isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+              ${isCorrect ? "✅ Jawaban Benar" : "❌ Ayo Pelajari Lagi"}
+            </span>
+          </div>
+          <div class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${q.q}</div>
+          ${q.visual ? `<div class="max-w-xs">${q.visual}</div>` : ""}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-sm sm:text-base">
+            <div class="p-3.5 rounded-2xl ${isCorrect ? "bg-emerald-50 border border-emerald-200" : "bg-rose-50 border border-rose-200"}">
+              <p class="text-xs font-extrabold uppercase text-slate-500 mb-1">Jawaban Kamu:</p>
+              <div class="font-bold text-slate-800">${userChoiceText}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+              <p class="text-xs font-extrabold uppercase text-sky-800 mb-1">Kunci Jawaban Benar:</p>
+              <div class="font-bold text-slate-900">${correctChoiceText}</div>
+            </div>
+          </div>
+          ${q.explanation ? `
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950 font-semibold flex items-start gap-2">
+              <span class="text-base">💡</span>
+              <div><strong>Pembahasan:</strong> ${q.explanation}</div>
+            </div>
+          ` : ""}
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    /* =========================================================================
+       10. MODAL RAPOR & SERTIFIKAT SEMENTARA KELAS 1
+       ========================================================================= */
+    function openRecapModal() {
+      document.getElementById("certStudentName").textContent = `${getSelectedAvatarObj().icon} ${currentUser}`;
+      const tbody = document.getElementById("recapTableBody");
+      tbody.innerHTML = "";
+
+      let sum = 0;
+      let count = 0;
+
+      SUBJECTS_DATA.forEach((subj, i) => {
+        const res = examResults[subj.id];
+        if (res) {
+          sum += res.score;
+          count++;
+        }
+
+        const tr = document.createElement("tr");
+        tr.className = i % 2 === 0 ? "bg-white" : "bg-amber-50/40";
+        tr.innerHTML = `
+          <td class="p-3 font-bold">${i + 1}</td>
+          <td class="p-3 font-extrabold text-slate-800">${subj.title}</td>
+          <td class="p-3 text-center font-bold">${res ? `${res.correct} / ${res.total}` : "-"}</td>
+          <td class="p-3 text-center font-black ${res ? "text-emerald-700" : "text-slate-400"}">${res ? res.score : "-"}</td>
+          <td class="p-3 text-center text-xs font-extrabold">
+            ${res ? '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">🌟 Selesai</span>' : '<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">Belum</span>'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("certAvgScore").textContent = count > 0 ? `${Math.round(sum / count)} (${count}/${SUBJECTS_DATA.length} Mapel)` : "Belum ada nilai";
+
+      const modal = document.getElementById("recapModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeRecapModal() {
+      const modal = document.getElementById("recapModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    window.addEventListener("DOMContentLoaded", loadSavedState);
+  </script>
+</body>
+</html>
